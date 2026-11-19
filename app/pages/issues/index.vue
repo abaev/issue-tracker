@@ -4,6 +4,8 @@
   definePageMeta({
     name: 'issues'
   });
+
+  const { data, status, error, refresh, clear } = await useFetch('/api/issues');
 </script>
 
 <template>

@@ -19,5 +19,12 @@ export default defineNuxtConfig({
         'zod',
       ]
     }
+  },
+  runtimeConfig: {
+    public: {
+      pagination: {
+        maxRows: 100
+      }
+    }
   }
 })

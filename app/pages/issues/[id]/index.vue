@@ -2,7 +2,6 @@
 
 <script setup lang="ts">
   import { issueIdSchema } from '#shared/schemas/issue.schemas.ts';
-  import { APP_ERROR_OPTIONS } from '~/errors/errors.ts';
 
   definePageMeta({
     props: true
@@ -14,12 +13,17 @@
 
   if(parsed.error) {
     // Невалидный id задачи в URL
-    throw createError({
-      ...APP_ERROR_OPTIONS.invalidRouteParamError,
-      cause: parsed.error,
-      data: schemaErrors(parsed.error),
-      message: 'Некорректный id задачи'
-    });
+    throw createError(
+      appErrorOptions({
+        name: 'InvalidRouteParam',
+        cause: parsed.error,
+        data: {
+          code: 'INVALID_ROUTE_PARAM',
+          details: schemaErrors(parsed.error)
+        },
+        message: 'Некорректный id задачи'
+      })
+    );
   }
 
   const issueId = parsed.data;

@@ -1,9 +1,19 @@
 import type { NuxtError } from "#app";
 
-export const APP_ERROR_OPTIONS = {
-  'invalidRouteParamError': {
-    name: 'InvalidRouteParamError',
-    message: 'Некорретный параметр URL',
-    statusText: 'Invalid route param error'
+export interface AppErrorOptions extends Partial<NuxtError> {
+  data: {
+    code: AppErrorCode,
+    details?: unknown
   }
-} satisfies Record<string, Partial<NuxtError>>;
+};
+
+export const APP_ERROR_OPTIONS = {
+  'INVALID_ROUTE_PARAM': {
+    message: 'Некорретный параметр URL',
+    statusText: 'Invalid route param',
+    data: {
+      code: 'INVALID_ROUTE_PARAM'
+    }
+  }
+} satisfies Record<AppErrorCode, AppErrorOptions>;
+
