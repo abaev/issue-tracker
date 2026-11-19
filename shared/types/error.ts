@@ -1,4 +1,4 @@
-export const SERVER_ERROR_CODES = ['INVALID_PAGINATION_PARAM', 'BAD_REQUEST'] as const;
+export const SERVER_ERROR_CODES = ['INVALID_PAGINATION_PARAM', 'BAD_REQUEST', 'INVALID_ARGUMENT'] as const;
 export type ServerErrorCode = typeof SERVER_ERROR_CODES[number];
 
 export const APP_ERROR_CODES = ['INVALID_ROUTE_PARAM'] as const;

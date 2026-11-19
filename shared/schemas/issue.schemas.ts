@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const issueIdSchema = z.toZod<number>()(
-  z.int('Должно быть целым числом').positive('Должно быть положительным числом')
+  z.int('id задачи должно быть целым числом').positive('id задачи должно быть положительным числом')
 );
 
 export const issueStatusSchema = z.toZod<IssueStatus>()(z.union(
