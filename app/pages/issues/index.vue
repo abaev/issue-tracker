@@ -5,7 +5,11 @@
     name: 'issues'
   });
 
-  const { data, status, error, refresh, clear } = await useFetch('/api/issues');
+  const { data, status, error, refresh, clear } = useIssuesList({ id: 1 });
+  
+  console.log('data', data);
+  console.log('status', status);
+  console.log('error', error);
 </script>
 
 <template>

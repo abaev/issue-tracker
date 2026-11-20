@@ -16,12 +16,28 @@ export const SERVER_ERROR_OPTIONS = {
       code: 'INVALID_PAGINATION_PARAM'
     }
   },
+  INVALID_ARGUMENT: {
+    message: 'Некорректный аргумент',
+    status: 400,
+    statusText: 'Bad Request',
+    data: {
+      code: 'INVALID_ARGUMENT'
+    }
+  },
   BAD_REQUEST: {
     message: 'Некорректный запрос',
     status: 400,
     statusText: 'Bad Request',
     data: {
       code: 'BAD_REQUEST'
+    }
+  },
+  ISSUE_NOT_FOUND: {
+    message: 'Задача не найдена',
+    status: 404,
+    statusText: 'Not Found',
+    data: {
+      code: 'ISSUE_NOT_FOUND'
     }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;

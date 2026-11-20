@@ -18,5 +18,16 @@ export default defineEventHandler(async (event) => {
 
   const findResult = await find({ id: parsed.data });
 
+  if(findResult.issues.length === 0) {
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'ISSUE_NOT_FOUND',
+          details: `Задача id = ${parsed.data} не найдена`
+        }
+      })
+    );
+  }
+
   return findResult;
 });
