@@ -7,7 +7,7 @@ const config = useRuntimeConfig();
 
 // Получение задач.
 // Если не передан id - page и rows - обязательны
-export async function find(options: FindIssueInput & (ForbiddenProperties<Pagination> | Pagination) = {}): Promise<{ issues: Issue[], total: number }> {
+export async function find(options: FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ issues: Issue[], total: number }> {
   let page = 1;
   let rows = config.public.pagination.maxRows;
 

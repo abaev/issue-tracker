@@ -14,6 +14,13 @@ export const APP_ERROR_OPTIONS = {
     data: {
       code: 'INVALID_ROUTE_PARAM'
     }
+  },
+  'RESPONSE_DATA_ERROR': {
+    message: 'Некорретные данные в ответе',
+    statusText: 'Invalid response data',
+    data: {
+      code: 'RESPONSE_DATA_ERROR'
+    }
   }
 } satisfies Record<AppErrorCode, AppErrorOptions>;
 

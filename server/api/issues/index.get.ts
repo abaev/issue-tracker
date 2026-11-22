@@ -45,5 +45,9 @@ export default defineEventHandler(async (event) => {
   
   const findResult = await find({ ...parsedIssueInput.data, ...parsedPagination.data });
 
+  // console.log(findResult.issues[0]);
+  // console.log('typeof findResult.issues[0]?.createdAt', typeof findResult.issues[0]?.createdAt);
+  // console.log('is Date', findResult.issues[0]?.createdAt instanceof Date);
+
   return findResult;
 });

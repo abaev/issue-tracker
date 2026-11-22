@@ -15,7 +15,6 @@
     // Невалидный id задачи в URL
     throw createError(
       appErrorOptions({
-        name: 'InvalidRouteParam',
         cause: parsed.error,
         data: {
           code: 'INVALID_ROUTE_PARAM',
