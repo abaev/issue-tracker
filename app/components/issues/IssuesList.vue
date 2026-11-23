@@ -1,8 +1,6 @@
 <!-- Список задач -->
  
 <script setup lang="ts">
-  
-
   const props = defineProps<{
     id?: number,
     status?: IssueStatus,
@@ -19,5 +17,6 @@
 <template>
   <div>
     <div>{{ issues }}</div>
+    <div>{{ error }}</div>
   </div>
 </template>

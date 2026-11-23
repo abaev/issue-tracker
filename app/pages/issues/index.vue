@@ -2,7 +2,7 @@
  
 <script setup lang="ts">
   import { findIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
-  // import { paginationSchema } from '#shared/schemas/pagination.schemas.ts';
+  import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
 
   const config = useRuntimeConfig();
 
@@ -12,33 +12,51 @@
 
   const route = useRoute();
 
-  const search = computed(() => route.query.search);
-  const status = computed(() => route.query.status);
-  const page = computed(() => Number(route.query.page ?? 1));
-  const rows = computed(() => Number(route.query.rows ?? config.public.issues.pagination.rows));
+  const search = ref<string | undefined>();
+  const status = ref<IssueStatus | undefined>();
+  const page = ref(1);
+  const rows = ref(config.public.issues.pagination.rows);
 
-  const parsedFindParams = findIssueInputSchema.safeParse({ search, status });
-  // const parsedPaginationParams = paginationSchema.safeParse({ page, rows });
+  watch(
+    () => route.query,
 
-  const routeParamsError = parsedFindParams.error/*  || parsedPaginationParams.error */;
+    newValue => {
+      const parsedFindParams = findIssueInputSchema.safeParse(newValue);
+      const parsedPaginationParams = createPaginationSchema(config.public.pagination.maxRows).safeParse({
+        page: Number(newValue.page ?? 1),
+        rows: Number(newValue.rows ?? config.public.issues.pagination.rows)
+      });
+
+      const routeParamsError = parsedFindParams.error || parsedPaginationParams.error;
   
-  if(routeParamsError) {
-    throw createError(
-      appErrorOptions({
-        cause: routeParamsError,
-        data: {
-          code: 'INVALID_ROUTE_PARAM',
-          details: schemaErrors(routeParamsError)
-        }
-      })
-    );
-  }
+      if(routeParamsError) {
+        throw createError(
+          appErrorOptions({
+            cause: routeParamsError,
+            data: {
+              code: 'INVALID_ROUTE_PARAM',
+              details: schemaErrors(routeParamsError)
+            }
+          })
+        );
+      }
+
+      search.value = parsedFindParams.data.search;
+      status.value = parsedFindParams.data.status;
+      page.value = parsedPaginationParams.data.page;
+      rows.value = parsedPaginationParams.data.rows;
+    },
+
+    { immediate: true }
+  );
 </script>
 
 <template>
   <div>
     Список задач
-    <IssuesList :page="page"
-      :rows="rows"/>
+    <IssuesList :search="search"
+      :status="status"
+      :page="page"
+      :rows="rows" />
   </div>
 </template>

@@ -1,7 +1,6 @@
 import type { ZodError } from 'zod';
 
 export function schemaErrors(error: ZodError): Array<{ field: string, message: string }> {
-  console.log(error.issues);
   return error.issues.map((issue) => ({
     field: issue.path.join('.'),
     message: issue.message,

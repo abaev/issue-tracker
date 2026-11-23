@@ -1,6 +1,6 @@
 import { find } from '#server/features/issues/service.ts';
 import { findIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
-import { paginationSchema } from '#shared/schemas/pagination.schemas.ts';
+import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
 
 // Обязательные query-параметры:
 // page
@@ -10,13 +10,12 @@ import { paginationSchema } from '#shared/schemas/pagination.schemas.ts';
 // status
 // search
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig();
   const query = getQuery(event);
 
   query.page = Number(query.page);
   query.rows = Number(query.rows);
   
-  console.log('lalaalal');
-
   const parsedIssueInput = findIssueInputSchema.safeParse(query);
 
   if(parsedIssueInput.error) {
@@ -31,7 +30,7 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const parsedPagination = paginationSchema.safeParse(query);
+  const parsedPagination = createPaginationSchema(config.public.pagination.maxRows).safeParse(query);
 
   if(parsedPagination.error) {
     throw createError(

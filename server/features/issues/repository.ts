@@ -1,19 +1,19 @@
 import { issues as issuesSchema } from '#server/db/schema.ts';
-import { paginationSchema } from '#shared/schemas/pagination.schemas.ts';
+import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
 import type { SQL } from 'drizzle-orm';
 import { eq, like, and, desc } from 'drizzle-orm';
-
-const config = useRuntimeConfig();
 
 // Получение задач.
 // Если не передан id - page и rows - обязательны
 export async function find(options: FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ issues: Issue[], total: number }> {
+  const config = useRuntimeConfig();
+
   let page = 1;
   let rows = config.public.pagination.maxRows;
 
   if(options.page !== undefined || options.rows !== undefined || options.id === undefined) {
     // Проверка корректности параметров пагинации
-    const parsed = paginationSchema.safeParse({
+    const parsed = createPaginationSchema(config.public.pagination.maxRows).safeParse({
       page: options.page,
       rows: options.rows
     });

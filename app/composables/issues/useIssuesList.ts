@@ -8,8 +8,14 @@ export function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & 
     () => `/api/issues/${toValue(options.id) ?? ''}`,
     { 
       key,
+      query: {
+        page: toValue(options.page),
+        rows: toValue(options.rows),
+        search: toValue(options.search)
+      },
       transform: (data) => {
         const parsed = findIssueResponseSchema.safeParse(data);
+
 
         if(parsed.error) {
           throw createError(
