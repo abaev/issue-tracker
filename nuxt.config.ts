@@ -24,7 +24,18 @@ export default defineNuxtConfig({
     public: {
       pagination: {
         maxRows: 100
+      },
+      issues: {
+        pagination: {
+          rows: 20
+        }
       }
     }
-  }
+  },
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false
+    },
+  ],
 })

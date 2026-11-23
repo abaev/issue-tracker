@@ -2,9 +2,12 @@ import type { MaybeRefOrGetterOptions } from '~/types/common.ts';
 import { findIssueResponseSchema } from '#shared/schemas/issue.schemas.ts'
 
 export function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)>) {
+  const key = useId();
+
   const { data, status, error, refresh, clear } = useFetch(
     () => `/api/issues/${toValue(options.id) ?? ''}`,
-    {
+    { 
+      key,
       transform: (data) => {
         const parsed = findIssueResponseSchema.safeParse(data);
 
