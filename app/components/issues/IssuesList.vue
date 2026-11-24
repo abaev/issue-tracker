@@ -9,14 +9,13 @@
     rows: number  
   }>();
 
-  const { issues, total, status, error, refresh, clear } = useIssuesList({
-    ...props
-  });
+  const { issues, total, status, error, refresh, clear } = await useIssuesList(props);
 </script>
 
 <template>
   <div>
     <div>{{ issues }}</div>
     <div>{{ error }}</div>
+    <div>{{ props.search }}</div>
   </div>
 </template>

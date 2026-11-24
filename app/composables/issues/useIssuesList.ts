@@ -1,18 +1,20 @@
 import type { MaybeRefOrGetterOptions } from '~/types/common.ts';
 import { findIssueResponseSchema } from '#shared/schemas/issue.schemas.ts'
 
-export function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)>) {
+export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)>) {
   const key = useId();
 
-  const { data, status, error, refresh, clear } = useFetch(
+  const query = computed(() => ({
+    page: toValue(options.page),
+    rows: toValue(options.rows),
+    search: toValue(options.search)
+  }));
+
+  const { data, status, error, refresh, clear } = await useLazyFetch(
     () => `/api/issues/${toValue(options.id) ?? ''}`,
     { 
       key,
-      query: {
-        page: toValue(options.page),
-        rows: toValue(options.rows),
-        search: toValue(options.search)
-      },
+      query,
       transform: (data) => {
         const parsed = findIssueResponseSchema.safeParse(data);
 

@@ -8,28 +8,41 @@
   });
   
   const props = defineProps<{ id: string }>();
+  const issueId = ref<number | undefined>();
 
-  const parsed = issueIdSchema.safeParse(Number(props.id));
+  watch(
+    () => props.id,
+    
+    newValue => {
+      const parsed = issueIdSchema.safeParse(Number(props.id));
 
-  if(parsed.error) {
-    // Невалидный id задачи в URL
-    throw createError(
-      appErrorOptions({
-        cause: parsed.error,
-        data: {
-          code: 'INVALID_ROUTE_PARAM',
-          details: schemaErrors(parsed.error)
-        },
-        message: 'Некорректный id задачи'
-      })
-    );
-  }
+      if(parsed.error) {
+        // Невалидный id задачи в URL
+        throw createError(
+          appErrorOptions({
+            cause: parsed.error,
+            data: {
+              code: 'INVALID_ROUTE_PARAM',
+              details: schemaErrors(parsed.error)
+            },
+            message: 'Некорректный id задачи'
+          })
+        );
+      }
 
-  const issueId = parsed.data;
+      issueId.value = parsed.data;
+    },
+
+    { immediate: true }
+  );
 </script>
 
 <template>
   <div>
     Просмотр задачи {{ issueId }}
+
+    <IssuesList :id="issueId"
+      :page="1"
+      :rows="1" />
   </div>
 </template>

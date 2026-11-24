@@ -45,7 +45,7 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
   // 1. LIKE для кириллицы чувствителен к регистру.
   // 2. Можно было бы использовать LOWER - но он не работае в SQL Lite для кириллицы
   // без дополнительных усложнений типа ICU и пользовательский SQL-функций
-  if(search) conditions.push(like(issuesSchema.title, search));
+  if(search) conditions.push(like(issuesSchema.title, `%${search}%`));
 
   const limit = id !== undefined ? 1 : rows;
   let offset = (page - 1) * rows;
