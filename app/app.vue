@@ -1,6 +1,8 @@
 <template>
   <div>
-    <NuxtLoadingIndicator />
-    <NuxtPage />
+    <UApp>
+      <NuxtLoadingIndicator />
+      <NuxtPage />
+    </UApp>
   </div>
 </template>

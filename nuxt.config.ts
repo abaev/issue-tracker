@@ -1,6 +1,18 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxthub/core'],
+  runtimeConfig: {
+    public: {
+      pagination: {
+        maxRows: 100
+      },
+      issues: {
+        pagination: {
+          rows: 20
+        }
+      }
+    }
+  },
+  modules: ['@nuxthub/core', '@nuxt/ui'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   hub: {
@@ -20,22 +32,11 @@ export default defineNuxtConfig({
       ]
     }
   },
-  runtimeConfig: {
-    public: {
-      pagination: {
-        maxRows: 100
-      },
-      issues: {
-        pagination: {
-          rows: 20
-        }
-      }
-    }
-  },
   components: [
     {
       path: '~/components',
       pathPrefix: false
     },
   ],
+  css: ['~/assets/css/main.css']
 })
