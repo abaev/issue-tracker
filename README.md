@@ -38,6 +38,19 @@ yarn dev
 bun run dev
 ```
 
+Database commands
+
+```bash
+# Generate migration from schema
+npx nuxt db generate
+
+# Apply pending migrations
+npx nuxt db migrate
+
+# Drop all tables and data (database reset)
+npx nuxt db drop-all
+```
+
 ## Production
 
 Build the application for production:
