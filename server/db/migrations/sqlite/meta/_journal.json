@@ -15,6 +15,13 @@
       "when": 1794806076620,
       "tag": "0001_fine_sage",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795670668489,
+      "tag": "0002_previous_captain_midlands",
+      "breakpoints": true
     }
   ]
 }
