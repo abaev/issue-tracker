@@ -16,8 +16,10 @@ export interface Issue {
   updatedAt: Date | null
 };
 
-export type FindIssueInput = Partial<Pick<Issue, 'id' | 'status'>> & { search?: string, userId?: number };
-
 export interface IssueDetails extends Issue {
   user: User
 }
+
+export type CreateIssueInput = Pick<Issue, 'title' | 'description'> & { userId: number };
+
+export type FindIssueInput = Partial<Pick<Issue, 'id' | 'status'>> & { search?: string, userId?: number };
