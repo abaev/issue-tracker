@@ -1,2 +1,14 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+:root {
+  --app-page-bg: var(--ui-color-neutral-100);
+}
+
+.dark {
+  --app-page-bg: var(--ui-color-neutral-950);
+}
+
+body {
+  background-color: var(--app-page-bg);
+}

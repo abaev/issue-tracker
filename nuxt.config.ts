@@ -38,5 +38,20 @@ export default defineNuxtConfig({
       pathPrefix: false
     },
   ],
-  css: ['~/assets/css/main.css']
+  css: ['~/assets/css/main.css'],
+  ui: {
+    theme: {
+      colors: [
+        'primary',
+        'secondary',
+        'info',
+        'success',
+        'warning',
+        'error',
+
+        'issue-status-open',
+        'issue-status-in-progress'
+      ]
+    }
+  }
 })

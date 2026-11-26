@@ -13,6 +13,7 @@ export const issues = sqliteTable('issues', {
 
 export const users = sqliteTable('users', {
   id: integer().primaryKey({ autoIncrement: true }),
+  // TODO: Сделать уникальным
   name: text().notNull(),
   createdAt: integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`)
 });

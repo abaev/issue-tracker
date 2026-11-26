@@ -53,12 +53,9 @@
 
 <template>
   <div>
-    Список задач
     <IssuesList :search="search"
       :status="status"
       :page="page"
       :rows="rows" />
-
-    <button @click="$router.push({ query: { ...route.query, search: 'Шаг' } })">Debug</button>{{ search }}
   </div>
 </template>

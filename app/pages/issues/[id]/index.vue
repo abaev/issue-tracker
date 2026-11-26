@@ -39,8 +39,6 @@
 
 <template>
   <div>
-    Просмотр задачи {{ issueId }}
-
     <IssuesList :id="issueId"
       :page="1"
       :rows="1" />
