@@ -9,8 +9,14 @@
     <template #title>
       <div class="flex items-center justify-between">
         {{ issue.title }}
+        
+        <span class="flex items-center">
+          <!-- Кнопка перехода в редактирование задачи -->
+          <UButton icon="i-lucide-edit" size="md" color="neutral" variant="ghost" class="mr-4"
+            :to="{ name: 'issues-id-edit', params: { id: issue.id } }" />
 
-        <IssueStatusBadge :status="issue.status"/>
+          <IssueStatusBadge :status="issue.status" />
+        </span>
       </div>
     </template>
 

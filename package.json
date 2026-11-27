@@ -13,6 +13,7 @@
     "@libsql/client": "^0.18.0",
     "@nuxt/ui": "^4.13.1",
     "@nuxthub/core": "^0.10.12",
+    "@vueuse/nuxt": "^15.1.0",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.6.4",

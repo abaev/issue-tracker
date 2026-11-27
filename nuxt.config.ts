@@ -12,7 +12,7 @@ export default defineNuxtConfig({
       }
     }
   },
-  modules: ['@nuxthub/core', '@nuxt/ui'],
+  modules: ['@nuxthub/core', '@nuxt/ui', '@vueuse/nuxt/module'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   hub: {
