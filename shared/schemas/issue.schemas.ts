@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { dateFromJsonSchema }from '#shared/schemas/common.ts';
 import { userResponseSchema } from '#shared/schemas/user.schema.ts';
-import type { Issue, IssueDetails, CreateIssueInput } from '#shared/types/issue';
+import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm } from '#shared/types/issue';
 
 export const issueIdSchema = z.toZod<number>()(
   z.int('id задачи должно быть целым числом').positive('id задачи должно быть положительным числом')
@@ -17,13 +17,17 @@ export const issueStatusSchema = z.toZod<IssueStatus>()(z.union(
 ));
 
 export const issueTitleSchema = z.toZod<string>()(
-  z.string('Должно быть строкой').min(1, 'Заголовок обязателен')
+  z.string('Должно быть строкой').min(1, 'Заголовок обязателен').max(120, 'Заголовок не более 120 символов')
+);
+
+export const issueDescriptionSchema = z.toZod<string>()(
+  z.string('Должно быть строкой').max(10000, 'Заголовок не более 10 000 символов')
 );
 
 export const issueSchema = z.toZod<Issue>()(z.object({
   id: issueIdSchema,
   title: issueTitleSchema,
-  description: z.string('Должно быть строкой'),
+  description: issueDescriptionSchema.optional(),
   status: issueStatusSchema,
   userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом'),
   createdAt: z.date({ error: 'Должно быть датой' }),
@@ -31,10 +35,10 @@ export const issueSchema = z.toZod<Issue>()(z.object({
 }));
 
 export const findIssueInputSchema = z.toZod<FindIssueInput>()(z.object({
-  id: z.int('Должно быть целым числом').positive('Должно быть положительным числом').exactOptional(),
-  status: issueStatusSchema.exactOptional(),
-  search: z.string('Должно быть строкой').exactOptional(),
-  userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом').exactOptional(),
+  id: z.int('Должно быть целым числом').positive('Должно быть положительным числом').optional(),
+  status: issueStatusSchema.optional(),
+  search: z.string('Должно быть строкой').optional(),
+  userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом').optional(),
 }));
 
 export const issueResponseSchema = z.toZod<IssueDetails>()(issueSchema.extend({
@@ -48,8 +52,11 @@ export const findIssueResponseSchema = z.object({
   total: z.number()
 });
 
-export const createIssueInputSchema = z.toZod<CreateIssueInput>()(z.object({
+export const createIssueInputFormSchema = z.toZod<CreateIssueInputForm>()(z.object({
   title: issueTitleSchema,
-  description: z.string('Должно быть строкой'),
-  userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом')
+  description: issueDescriptionSchema.optional()
 }));
+
+export const createIssueInputSchema = z.toZod<CreateIssueInput>()(createIssueInputFormSchema.extend({
+  userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом')
+}))
