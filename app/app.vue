@@ -7,7 +7,6 @@
     <UMain>
       <UContainer :max-width="{ default: 'xl', sm: 'full' }"
         class="py-4">
-        <NuxtLoadingIndicator />
         <NuxtPage />
       </UContainer>
     </UMain>
