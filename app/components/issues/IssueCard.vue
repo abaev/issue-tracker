@@ -8,7 +8,7 @@
   <UCard>
     <template #title>
       <div class="flex items-center justify-between">
-        {{ issue.title }}
+        <NuxtLink :to="{ name: 'issues-id', params: { id: issue.id } }">{{ issue.title }}</NuxtLink>
         
         <span class="flex items-center">
           <!-- Кнопка перехода в редактирование задачи -->

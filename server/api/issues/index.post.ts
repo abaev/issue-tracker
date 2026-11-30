@@ -19,9 +19,9 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const issue = await create(parsedCreateIssueInput.data);
+  const result = await create(parsedCreateIssueInput.data);
 
   setResponseStatus(event, 201);
 
-  return { issue };
+  return result;
 });

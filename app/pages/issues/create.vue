@@ -9,12 +9,28 @@
     description: undefined
   });
 
-  const toast = useToast();
+  const toast = useAppToast();
+  const router = useRouter();
+  const creating = ref<boolean>(false);
 
-  async function onSubmit(event: FormSubmitEvent<CreateIssueInputForm>) {
-    // TODO: Остановился тут - $fetch создания задачи
-    toast.add({ title: 'Success', description: 'The form has been submitted.', color: 'success' });
-    console.log(event.data);
+  async function createIssue(event: FormSubmitEvent<CreateIssueInputForm>) {
+    creating.value = true;
+
+    try {
+      const data = await $fetch('/api/issues', {
+        method: 'POST',
+        body: event.data
+      });
+
+      toast.add({ title: 'Успешно', description: 'Задача создана', color: 'success' });
+      router.push({ name: 'issues-id', params: { id: data.issue.id } });
+    
+    } catch (error) {
+      toast.add({ title: 'Ошибка', description: 'Ошибка создания задачи', color: 'error' });
+
+    } finally {
+      creating.value = false;
+    }
   }
 </script>
 
@@ -27,7 +43,7 @@
     <UForm :schema="createIssueInputFormSchema"
       :state="newIssue"
       class="space-y-4"
-      @submit="onSubmit">
+      @submit="createIssue">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="md:col-start-1">
           <UFormField label="Название" name="title" required
@@ -47,7 +63,8 @@
         <div class="md:col-start-1">
           <UButton type="submit"
             label="Создать"
-            size="xl" />
+            size="xl"
+            :loading="creating" />
         </div>
       </div>
     </UForm>

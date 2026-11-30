@@ -15,7 +15,7 @@
         :block="isMobile"
         :to="{ name: 'issues-create' }" />
 
-      <UButton v-if="route.name === 'issues-create'"
+      <UButton v-if="route.name === 'issues-create' || route.name === 'issues-id'"
         label="Список задач"
         size="xl"
         color="neutral"

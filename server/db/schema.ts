@@ -6,7 +6,7 @@ export const issues = sqliteTable(
   {
     id: integer().primaryKey({ autoIncrement: true }),
     title: text().notNull(),
-    description: text().notNull(),
+    description: text().notNull().default(''),
     status: text({ enum: ['open', 'in_progress', 'closed'] }).notNull().default('open'),
     userId: integer().notNull().references(() => users.id),
     createdAt: integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
