@@ -1,6 +1,7 @@
 import { create } from '#server/features/issues/service.ts';
 import { createIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
 
+// Создание задачи
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
 

@@ -3,3 +3,13 @@ export interface User {
   name: string,
   createdAt: Date
 }
+
+export interface UserAuthInput {
+  name: string,
+  password: string
+}
+
+export interface UserAuthTokens {
+  accessToken: string,
+  refreshToken: string
+}

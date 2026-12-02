@@ -36,6 +36,20 @@
       "when": 1796015220571,
       "tag": "0004_bizarre_adam_destine",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796175651891,
+      "tag": "0005_military_johnny_blaze",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796179817977,
+      "tag": "0006_absurd_human_cannonball",
+      "breakpoints": true
     }
   ]
 }

@@ -29,3 +29,15 @@ export const users = sqliteTable(
     check('users_name_length_check', sql`length(${table.name}) BETWEEN 1 AND 50`)
   ]
 );
+
+export const userCredentials = sqliteTable(
+  'userCredentials',
+  {
+    id: integer().primaryKey({ autoIncrement: true }),
+    userId: integer().unique().notNull().references(() => users.id),
+    passwordHash: text().notNull(),
+    refreshTokenHash: text(),
+    isActive: integer({ mode: 'boolean' }).notNull().default(true),
+    createdAt: integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`)
+  }
+);

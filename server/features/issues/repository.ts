@@ -1,7 +1,6 @@
 import { issues as issuesSchema } from '#server/db/schema.ts';
 import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
-import type { SQL } from 'drizzle-orm';
-import { eq, like, and, desc } from 'drizzle-orm';
+import { eq, like, and, desc, type SQL  } from 'drizzle-orm';
 
 // Получение задач.
 // Если не передан id - page и rows - обязательны

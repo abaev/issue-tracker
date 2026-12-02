@@ -51,6 +51,11 @@ npx nuxt db migrate
 npx nuxt db drop-all
 ```
 
+```bash
+# Generate Nuxt type definitions and configuration files
+npx nuxt prepare
+```
+
 ## Production
 
 Build the application for production:

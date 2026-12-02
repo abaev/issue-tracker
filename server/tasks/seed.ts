@@ -10,7 +10,7 @@ export default defineTask({
 
     const users = [
       { 
-        name: 'Alexander',
+        name: 'Alexander'
       }
     ];
 

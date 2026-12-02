@@ -39,6 +39,14 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'ISSUE_NOT_FOUND'
     }
+  },
+  CREATE_USER_EXIST: {
+    message: 'Пользователь уже существует',
+    status: 409,
+    statusText: 'Conflict',
+    data: {
+      code: 'CREATE_USER_EXIST'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 
