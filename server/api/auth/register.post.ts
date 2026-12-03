@@ -1,6 +1,5 @@
 import { create } from '#server/features/users/service.ts';
 import { userAuthInputSchema } from '#shared/schemas/user.schema.ts';
-import type { CookieSerializeOptions } from 'cookie-es';
 
 // Регистрация пользователя
 export default defineEventHandler(async (event) => {

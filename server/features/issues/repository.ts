@@ -71,6 +71,8 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
   return { issues, total };
 }
 
-export async function create(options: CreateIssueInput): Promise<Issue> {
-  return (await db.insert(issuesSchema).values(options).returning())[0]!;
+export async function create(options: CreateIssueInput): Promise<{ issue: Issue }> {
+  const issue = (await db.insert(issuesSchema).values(options).returning())[0]!;
+
+  return { issue };
 }

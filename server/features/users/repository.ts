@@ -73,6 +73,22 @@ export async function create(createUser: CreateUser): Promise<{ user: User, user
   return { user, userCredentials }
 }
 
+export async function findUserCredentials(options: { id: number }): Promise<{ userCredentials: UserCredentials | null }> {
+  const userCredentials = (await db.select({
+    id: userCredentialsTable.id,
+    userId: userCredentialsTable.userId,
+    passwordHash: userCredentialsTable.passwordHash,
+    refreshTokenHash: userCredentialsTable.refreshTokenHash,
+    isActive: userCredentialsTable.isActive,
+    createdAt: userCredentialsTable.createdAt,
+    updatedAt: userCredentialsTable.updatedAt
+  }).from(userCredentialsTable)
+    .where(eq(userCredentialsTable.id, options.id))
+    .limit(1))[0] ?? null;
+
+  return { userCredentials };
+}
+
 export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string }): Promise<UserCredentials> {
   return (await db.update(userCredentialsTable)
     .set({

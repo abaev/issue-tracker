@@ -40,7 +40,7 @@ export async function create(...options: Parameters<typeof repository.create>): 
     );
   }
 
-  const issue = await repository.create(parsedCreateIssueInput.data);
+  const { issue } = await repository.create(parsedCreateIssueInput.data);
 
   return { issue };
 }

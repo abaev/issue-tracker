@@ -1,7 +1,9 @@
 {
   "js/ts.tsdk.path": "node_modules\\typescript\\lib",
   "search.exclude": {
-    "**/.nuxt": true
+    "**/.nuxt": true,
+    "**/server/db/migrations": true,
+    "**/.data": true,
   },
   "files.associations": {
     "*.css": "tailwindcss"
