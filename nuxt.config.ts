@@ -1,6 +1,24 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   runtimeConfig: {
+    jwtSecret: '',
+    auth: {
+      cookies: {
+        access: {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          path: '/api',
+          maxAge: 15 * 60
+        },
+        refresh: {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          path: '/api/auth/refresh',
+          maxAge: 7 * 24 * 60 * 60
+        }
+      }
+    },
     public: {
       pagination: {
         maxRows: 100

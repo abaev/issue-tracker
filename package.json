@@ -17,6 +17,7 @@
     "argon2": "^0.45.2",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
+    "jose": "^6.2.19",
     "nuxt": "^4.6.4",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",

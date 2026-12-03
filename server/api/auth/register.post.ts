@@ -1,8 +1,10 @@
 import { create } from '#server/features/users/service.ts';
 import { userAuthInputSchema } from '#shared/schemas/user.schema.ts';
+import type { CookieSerializeOptions } from 'cookie-es';
 
 // Регистрация пользователя
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig();
   const body = await readBody(event);
 
   const parsedBody = userAuthInputSchema.safeParse(body);
@@ -19,7 +21,10 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const createResult = await create(parsedBody.data);
+  const { user, accessToken, refreshToken } = await create(parsedBody.data);
 
-  return createResult;
+  setCookie(event, 'access', accessToken, config.auth.cookies.access);
+  setCookie(event, 'refresh', refreshToken, config.auth.cookies.refresh);
+
+  return { user };
 });

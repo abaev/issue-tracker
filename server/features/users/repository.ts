@@ -72,3 +72,12 @@ export async function create(createUser: CreateUser): Promise<{ user: User, user
 
   return { user, userCredentials }
 }
+
+export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string }): Promise<UserCredentials> {
+  return (await db.update(userCredentialsTable)
+    .set({
+      refreshTokenHash: creds.refreshTokenHash,
+      updatedAt: sql`(unixepoch() * 1000)`
+    })
+    .where(eq(userCredentialsTable.id, creds.id)).returning())[0]!;
+}
