@@ -9,6 +9,6 @@ export interface UserCredentials {
   userId: number,
   passwordHash: string,
   refreshTokenHash?: string | null, 
-  isActive: boolean,
-  createdAt: Date
+  createdAt: Date,
+  updatedAt: Date | null
 }

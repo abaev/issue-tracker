@@ -3,7 +3,9 @@ export const SERVER_ERROR_CODES = [
   'BAD_REQUEST',
   'INVALID_ARGUMENT',
   'ISSUE_NOT_FOUND',
-  'CREATE_USER_EXIST'
+  'CREATE_USER_EXIST',
+  'USER_NOT_FOUND',
+  'UNAUTHORIZED'
 ] as const;
 
 export type ServerErrorCode = typeof SERVER_ERROR_CODES[number];

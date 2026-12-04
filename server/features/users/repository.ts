@@ -62,34 +62,39 @@ export async function find({ id, name }: { id?: number[], name?: string }): Prom
 }
 
 export async function create(createUser: CreateUser): Promise<{ user: User, userCredentials: UserCredentials }> {
-  const user = (await db.insert(usersTable).values({ name: createUser.name }).returning())[0]!;
+  return await db.transaction(async (tx) => {
+    const user = (await tx.insert(usersTable)
+      .values({ name: createUser.name })
+      .returning())[0]!;
 
-  const userCredentials = (await db.insert(userCredentialsTable).values({
-    userId: user.id,
-    passwordHash: createUser.passwordHash,
-    refreshTokenHash: createUser.refreshTokenHash
-  }).returning())[0]!;
+    const userCredentials = (await tx.insert(userCredentialsTable)
+      .values({
+        userId: user.id,
+        passwordHash: createUser.passwordHash,
+        refreshTokenHash: createUser.refreshTokenHash
+      })
+      .returning())[0]!;
 
-  return { user, userCredentials }
+    return { user, userCredentials };
+  });
 }
 
-export async function findUserCredentials(options: { id: number }): Promise<{ userCredentials: UserCredentials | null }> {
+export async function findUserCredentials(options: { userId: number }): Promise<{ userCredentials: UserCredentials | null }> {
   const userCredentials = (await db.select({
     id: userCredentialsTable.id,
     userId: userCredentialsTable.userId,
     passwordHash: userCredentialsTable.passwordHash,
     refreshTokenHash: userCredentialsTable.refreshTokenHash,
-    isActive: userCredentialsTable.isActive,
     createdAt: userCredentialsTable.createdAt,
     updatedAt: userCredentialsTable.updatedAt
   }).from(userCredentialsTable)
-    .where(eq(userCredentialsTable.id, options.id))
+    .where(eq(userCredentialsTable.userId, options.userId))
     .limit(1))[0] ?? null;
 
   return { userCredentials };
 }
 
-export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string }): Promise<UserCredentials> {
+export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string | null }): Promise<UserCredentials> {
   return (await db.update(userCredentialsTable)
     .set({
       refreshTokenHash: creds.refreshTokenHash,

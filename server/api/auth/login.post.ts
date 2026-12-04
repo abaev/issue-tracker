@@ -1,5 +1,7 @@
-import { create } from '#server/features/users/service.ts';
+import { find } from '#server/features/users/service.ts';
 import { userAuthInputSchema } from '#shared/schemas/user.schema.ts';
+import * as userRepository from '#server/features/users/repository.ts';
+import argon2 from 'argon2';
 
 // Вход
 export default defineEventHandler(async (event) => {
@@ -20,13 +22,40 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  
+  const registered = await find({ name: parsedBody.data.name });
 
+  if(!registered) {
+    // Пользователь не найден
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'USER_NOT_FOUND'
+        }
+      })
+    );
+  }
 
-  // const { user, accessToken, refreshToken } = await create(parsedBody.data);
+  if(!(await argon2.verify(registered.userCredentials.passwordHash, parsedBody.data.password))) {
+    // Неверный пароль
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'USER_NOT_FOUND'
+        }
+      })
+    );
+  }
 
-  // setCookie(event, 'access', accessToken, config.auth.cookies.access);
-  // setCookie(event, 'refresh', refreshToken, config.auth.cookies.refresh);
+  // Успешный вход
+  // Создание токенов
+  const { accessToken } = await createJWT({ userId: registered.user.id, tokenUse: 'access' });
+  const { refreshToken, refreshTokenHash } = await createJWT({ userId: registered.user.id, tokenUse: 'refresh' });
 
-  // return { user };
+  // Сохранение хэша refresh-токена
+  await userRepository.updateUserCredentials({ id: registered.userCredentials.id, refreshTokenHash });
+
+  setCookie(event, 'access', accessToken, config.auth.cookies.access);
+  setCookie(event, 'refresh', refreshToken, config.auth.cookies.refresh);
+
+  return { user: registered.user };
 });

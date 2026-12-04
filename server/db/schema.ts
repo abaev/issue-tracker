@@ -37,7 +37,6 @@ export const userCredentials = sqliteTable(
     userId: integer().unique().notNull().references(() => users.id),
     passwordHash: text().notNull(),
     refreshTokenHash: text(),
-    isActive: integer({ mode: 'boolean' }).notNull().default(true),
     createdAt: integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
     updatedAt: integer({ mode: 'timestamp_ms' })
   }

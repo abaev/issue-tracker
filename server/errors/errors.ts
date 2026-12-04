@@ -47,6 +47,22 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'CREATE_USER_EXIST'
     }
+  },
+  USER_NOT_FOUND: {
+    message: 'Пользователь не найден',
+    status: 401,
+    statusText: 'Unauthorized',
+    data: {
+      code: 'USER_NOT_FOUND'
+    }
+  },
+  UNAUTHORIZED: {
+    message: 'Не авторизован',
+    status: 401,
+    statusText: 'Unauthorized',
+    data: {
+      code: 'UNAUTHORIZED'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 

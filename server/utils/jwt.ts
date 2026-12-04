@@ -1,5 +1,6 @@
 import { JWTPayload, jwtVerify, SignJWT } from 'jose';
 import { randomUUID, createHash } from 'node:crypto';
+import { userIdSchema } from '#shared/schemas/user.schema.ts';
 
 interface CreateJWTPayload extends JWTPayload {
   userId: number,
@@ -47,7 +48,11 @@ export async function createJWT(payload: CreateJWTPayload): Promise<AccessTokenR
   return result;
 }
 
-export async function verifyJWT(token: string): Promise<JWTPayload | null> {
+export interface AppJWTPayload extends Omit<JWTPayload, 'sub'> {
+  sub: number
+}
+
+export async function verifyJWT(token: string): Promise<AppJWTPayload | null> {
   const config = useRuntimeConfig();
   const secret = new TextEncoder().encode(config.jwtSecret);
 
@@ -61,7 +66,11 @@ export async function verifyJWT(token: string): Promise<JWTPayload | null> {
       }
     );
 
-    return payload;
+    const parsedSub = userIdSchema.safeParse(Number(payload.sub));
+
+    if(parsedSub.error) return null;
+
+    return { ...payload, sub: parsedSub.data };
 
   } catch (error) {
     return null;
