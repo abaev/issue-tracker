@@ -4,9 +4,9 @@
 
 <template>
   <UApp>
-    <UMain>
+    <UMain class="flex flex-col">
       <UContainer :max-width="{ default: 'xl', sm: 'full' }"
-        class="py-4">
+        class="flex flex-col flex-1 py-4">
         <NuxtPage />
       </UContainer>
     </UMain>

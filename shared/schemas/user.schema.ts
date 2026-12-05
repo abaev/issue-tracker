@@ -21,5 +21,5 @@ export const userResponseSchema = userSchema.extend({
 
 export const userAuthInputSchema = z.toZod<UserAuthInput>()(z.object({
   name: userNameSchema,
-  password: z.string('Должно быть строкой').min(15, 'Пароль - не менее 15 символов').max(128, 'Пароль - не более 128 символов')
+  password: z.string('Должно быть строкой').min(8, 'Пароль - не менее 8 символов').max(128, 'Пароль - не более 128 символов')
 }));

@@ -1,0 +1,82 @@
+
+<script setup lang="ts">
+  import type { FormSubmitEvent } from '@nuxt/ui';
+  import { userAuthInputSchema } from '#shared/schemas/user.schema.ts';
+
+  const userAuthInput = reactive<UserAuthInput>({
+    name: '',
+    password: ''
+  });
+
+  const toast = useAppToast();
+  const loggingIn = ref<boolean>(false);
+  const showPassword = ref<boolean>(false);
+
+  async function loginUser(event: FormSubmitEvent<UserAuthInput>) {
+    loggingIn.value = true;
+
+    try {
+      const data = await $fetch('/api/auth/login', {
+        method: 'POST',
+        body: event.data
+      });
+
+      toast.add({ title: 'Успешно', description: 'Успешный вход', color: 'success' });
+    
+    } catch (error) {
+      toast.add({ title: 'Ошибка', description: 'Ошибка входа', color: 'error' });
+
+    } finally {
+      loggingIn.value = false;
+    }
+  }
+</script>
+
+<template>
+  <CenteredContainer>
+    <UCard>
+      <template #title>
+        Вход
+      </template>
+
+      <UForm :schema="userAuthInputSchema"
+        :state="userAuthInput"
+        @submit="loginUser">
+        <div class="flex flex-col gap-4">
+          <UFormField label="Имя пользователя" name="name" required
+            class="w-full">
+            <UInput v-model="userAuthInput.name" class="w-full"/>
+          </UFormField>
+
+          <UFormField label="Пароль" name="password" required
+            class="w-full">
+            <UInput v-model="userAuthInput.password" class="w-full"
+              :type="showPassword ? 'text' : 'password'"
+              :ui="{ trailing: 'pe-1' }">
+              <template #trailing>
+                <UButton color="neutral"
+                  variant="link"
+                  size="sm"
+                  :icon="showPassword ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+                  @click="showPassword = !showPassword" />
+              </template>
+            </UInput>
+          </UFormField>
+
+          <UButton type="submit"
+            label="Вход"
+            size="xl"
+            block
+            :loading="loggingIn" />
+          </div>
+      </UForm>
+    </UCard>
+  </CenteredContainer>
+</template>
+
+<style>
+  /* Hide the password reveal button in Edge */
+  ::-ms-reveal {
+      display: none;
+  }
+</style>

@@ -8,10 +8,12 @@ export function schemaErrors(error: ZodError): Array<{ field: string, message: s
 }
 
 // Равен ли error.data.code или error.data.data.code переданному code
+export function hasErrorCode(error: unknown, code: ServerErrorCode): error is Error & { data: { data: { code: ServerErrorCode } } };
+export function hasErrorCode(error: unknown, code: AppErrorCode): error is Error & { data: { code: AppErrorCode } };
 export function hasErrorCode(
   error: unknown,
   code: ServerErrorCode | AppErrorCode
-): error is Error & { data: { code: ServerErrorCode | AppErrorCode } } {
+): error is Error & ({ data: { data: { code: ServerErrorCode } } } | { data: { code: AppErrorCode } }) {
   if(!(error instanceof Error)
     || !objectHasOwnProperty(error, 'data')
     || typeof error.data !== 'object'

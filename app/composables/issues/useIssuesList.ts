@@ -2,6 +2,7 @@ import type { MaybeRefOrGetterOptions } from '~/types/common.ts';
 import { findIssueResponseSchema } from '#shared/schemas/issue.schemas.ts'
 
 export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)>) {
+  // Чтобы при каждом вызове useIssuesList() выполнялся useLazyFetch(), а не один для всех
   const key = useId();
 
   const query = computed(() => ({

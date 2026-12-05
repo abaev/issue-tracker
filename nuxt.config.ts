@@ -8,7 +8,7 @@ export default defineNuxtConfig({
           secure: process.env.NODE_ENV === 'production',
           sameSite: 'lax',
           path: '/api',
-          maxAge: 15 * 60
+          maxAge: 1 * 24 * 60 * 60 /* TODO: Вернуть 15 * 60 после отладки */
         },
         refresh: {
           httpOnly: true,
