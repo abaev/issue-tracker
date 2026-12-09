@@ -1,12 +1,13 @@
 import { create } from '#server/features/issues/service.ts';
 import { createIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
+import { getAuthenticatedUser } from '#server/features/auth/service.ts';
 
 // Создание задачи
 export default defineEventHandler(async (event) => {
+  const authenticated = await getAuthenticatedUser(event);
   const body = await readBody(event);
 
-  // TODO: Удалить из парметров userId: 1 когда будет сделан пользователь
-  const parsedCreateIssueInput = createIssueInputSchema.safeParse({ ...body, userId: 1 });
+  const parsedCreateIssueInput = createIssueInputSchema.safeParse({ ...body, userId: authenticated.user.id });
   
   if(parsedCreateIssueInput.error) {
     throw createError(
