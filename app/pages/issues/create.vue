@@ -4,6 +4,10 @@
   import type { FormSubmitEvent } from '@nuxt/ui';
   import { createIssueInputFormSchema } from '#shared/schemas/issue.schemas.ts';
 
+  definePageMeta({
+    middleware: ['protected']
+  });
+
   const newIssue = reactive<Partial<CreateIssueInputForm>>({
     title: '',
     description: undefined

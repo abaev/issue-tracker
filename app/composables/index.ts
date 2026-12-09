@@ -1,3 +1,4 @@
 export { useIssuesList } from '~/composables/issues/useIssuesList.ts';
 export { useAppBreakpoints, useIsMobile } from '~/composables/ui/useAppBreakpoints.ts';
 export { useAppToast } from '~/composables/ui/useAppToast.ts';
+export { useAuth } from '~/composables/auth/useAuth.ts';

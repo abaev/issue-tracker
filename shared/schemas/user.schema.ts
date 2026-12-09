@@ -15,9 +15,9 @@ export const userSchema = z.toZod<User>()(z.object({
   createdAt: z.date({ error: 'Должно быть датой' }),
 }));
 
-export const userResponseSchema = userSchema.extend({
+export const userResponseSchema = z.toZod<User>()(userSchema.extend({
   createdAt: dateFromJsonSchema
-});
+}));
 
 export const userAuthInputSchema = z.toZod<UserAuthInput>()(z.object({
   name: userNameSchema,

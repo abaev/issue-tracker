@@ -19,7 +19,6 @@ export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueIn
       transform: (data) => {
         const parsed = findIssueResponseSchema.safeParse(data);
 
-
         if(parsed.error) {
           throw createError(
             appErrorOptions({

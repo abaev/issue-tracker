@@ -3,6 +3,10 @@
   import type { FormSubmitEvent } from '@nuxt/ui';
   import { userAuthInputSchema } from '#shared/schemas/user.schema.ts';
 
+  definePageMeta({
+    middleware: ['guest']
+  });
+
   const userAuthInput = reactive<UserAuthInput>({
     name: '',
     password: ''
@@ -12,14 +16,13 @@
   const loggingIn = ref<boolean>(false);
   const showPassword = ref<boolean>(false);
 
+  const { login } = useAuth();
+
   async function loginUser(event: FormSubmitEvent<UserAuthInput>) {
     loggingIn.value = true;
 
     try {
-      const data = await $fetch('/api/auth/login', {
-        method: 'POST',
-        body: event.data
-      });
+      await login(event.data);
 
       toast.add({ title: 'Успешно', description: 'Успешный вход', color: 'success' });
     

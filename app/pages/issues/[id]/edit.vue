@@ -3,6 +3,7 @@
 <script setup lang="ts">
   definePageMeta({
     props: true,
+    middleware: ['protected']
   });
   
   const props = defineProps<{ id?: string }>();
