@@ -8,7 +8,8 @@ export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueIn
   const query = computed(() => ({
     page: toValue(options.page),
     rows: toValue(options.rows),
-    search: toValue(options.search)
+    search: toValue(options.search),
+    status: toValue(options.status)
   }));
 
   const { data, status, error, refresh, clear } = await useAppFetch(
@@ -16,6 +17,7 @@ export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueIn
     { 
       key,
       query,
+      lazy: true,
       transform: (data) => {
         const parsed = findIssueResponseSchema.safeParse(data);
 

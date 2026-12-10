@@ -47,6 +47,7 @@
   <!-- :ui="{ container: 'py-0' }" - иначе div, оборачивающий слот слишком высокий
   на мобльном (для него устанвливается py-8) и футер в итоге уезжает вниз -->
   <UFooter :ui="{
+      root: 'fixed inset-x-0 bottom-0 z-50 bg-default border-t border-default',
       container: 'py-0',
       left: 'hidden',
       right: 'hidden',

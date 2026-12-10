@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { dateFromJsonSchema }from '#shared/schemas/common.ts';
 import { userResponseSchema } from '#shared/schemas/user.schema.ts';
-import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm } from '#shared/types/issue';
+import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm, FindIssueFilter } from '#shared/types/issue';
 
 export const issueIdSchema = z.toZod<number>()(
   z.int('id задачи должно быть целым числом').positive('id задачи должно быть положительным числом')
@@ -24,6 +24,10 @@ export const issueDescriptionSchema = z.toZod<string>()(
   z.string('Должно быть строкой').max(10000, 'Заголовок не более 10 000 символов')
 );
 
+export const issueSearchSchema = z.toZod<string>()(
+  z.string('Должно быть строкой').max(120, 'Не более 120 символов')
+);
+
 export const issueSchema = z.toZod<Issue>()(z.object({
   id: issueIdSchema,
   title: issueTitleSchema,
@@ -37,8 +41,13 @@ export const issueSchema = z.toZod<Issue>()(z.object({
 export const findIssueInputSchema = z.toZod<FindIssueInput>()(z.object({
   id: z.int('Должно быть целым числом').positive('Должно быть положительным числом').optional(),
   status: issueStatusSchema.optional(),
-  search: z.string('Должно быть строкой').optional(),
+  search: issueSearchSchema.optional(),
   userId: z.int('Должно быть целым числом').positive('Должно быть положительным числом').optional(),
+}));
+
+export const findIssueFilterSchema = z.toZod<FindIssueFilter>()(z.object({
+  status: issueStatusSchema.optional(),
+  search: issueSearchSchema.optional()
 }));
 
 export const issueResponseSchema = z.toZod<IssueDetails>()(issueSchema.extend({

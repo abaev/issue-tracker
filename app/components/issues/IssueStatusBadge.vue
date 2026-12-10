@@ -15,8 +15,10 @@
         return 'neutral'
     }
   });
+
+  const statusText = computed(() => ISSUE_STATUSES.find(s => s.name === status)?.text ?? '');
 </script>
 
 <template>
-  <UBadge :color="color" variant="outline">{{ status }}</UBadge>
+  <UBadge :color="color" variant="outline">{{ statusText }}</UBadge>
 </template>

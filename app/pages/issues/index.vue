@@ -3,14 +3,14 @@
 <script setup lang="ts">
   import { findIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
   import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
-
-  const config = useRuntimeConfig();
-
+  
   definePageMeta({
     name: 'issues'
   });
 
+  const config = useRuntimeConfig();
   const route = useRoute();
+  const router = useRouter();
 
   const search = ref<string | undefined>();
   const status = ref<IssueStatus | undefined>();
@@ -49,13 +49,38 @@
 
     { immediate: true }
   );
+
+  function updateFilter(event: FindIssueFilter) {
+    router.push({
+      query: {
+        ...route.query,
+        ...event,
+        page: 1
+      }
+    });
+  }
+
+  function updatePage(event: Pagination) {
+    router.push({
+      query: {
+        ...route.query,
+        ...event
+      }
+    });
+  }
 </script>
 
 <template>
   <div>
+    <IssuesFilter :search="search"
+      :status="status"
+      class="mb-4"
+      @update:filter="updateFilter" />
+
     <IssuesList :search="search"
       :status="status"
       :page="page"
-      :rows="rows" />
+      :rows="rows"
+      @update:page="updatePage" />
   </div>
 </template>

@@ -49,7 +49,7 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
   const limit = id !== undefined ? 1 : rows;
   let offset = (page - 1) * rows;
 
-  const total = await db.$count(issuesSchema, ...conditions);
+  const total = await db.$count(issuesSchema, and(...conditions));
   let issues: Issue[] = [];
 
   if(total > 0)  {

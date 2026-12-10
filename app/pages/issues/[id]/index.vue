@@ -12,7 +12,6 @@
 
   watch(
     () => props.id,
-    
     newValue => {
       const parsed = issueIdSchema.safeParse(Number(props.id));
 
@@ -32,7 +31,6 @@
 
       issueId.value = parsed.data;
     },
-
     { immediate: true }
   );
 </script>

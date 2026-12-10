@@ -27,6 +27,9 @@ export default defineNuxtConfig({
         pagination: {
           rows: 20
         }
+      },
+      ui: {
+        loadingDelay: 200 /* Задержка перед отображением состояния загрузки, мс*/
       }
     }
   },
