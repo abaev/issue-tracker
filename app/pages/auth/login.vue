@@ -15,7 +15,7 @@
   const toast = useAppToast();
   const loggingIn = ref<boolean>(false);
   const showPassword = ref<boolean>(false);
-
+  const router = useRouter();
   const { login } = useAuth();
 
   async function loginUser(event: FormSubmitEvent<UserAuthInput>) {
@@ -24,7 +24,7 @@
     try {
       await login(event.data);
 
-      toast.add({ title: 'Успешно', description: 'Успешный вход', color: 'success' });
+      router.push({ name: 'issues' });
     
     } catch (error) {
       toast.add({ title: 'Ошибка', description: 'Ошибка входа', color: 'error' });
@@ -67,11 +67,18 @@
           </UFormField>
 
           <UButton type="submit"
-            label="Вход"
+            label="Войти"
             size="xl"
             block
             :loading="loggingIn" />
-          </div>
+
+          <UButton label="Регистрация"
+            size="sm"
+            color="neutral"
+            variant="ghost"
+            block
+            :to="{ name: 'auth-register' }" />
+        </div>
       </UForm>
     </UCard>
   </CenteredContainer>

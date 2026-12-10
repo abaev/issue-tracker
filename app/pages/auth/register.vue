@@ -71,11 +71,18 @@
           </UFormField>
 
           <UButton type="submit"
-            label="Регистрация"
+            label="Зерегистрировать"
             size="xl"
             block
             :loading="registering" />
-          </div>
+          
+          <UButton label="Вход"
+            size="sm"
+            color="neutral"
+            variant="ghost"
+            block
+            :to="{ name: 'auth-login' }" />
+        </div>
       </UForm>
     </UCard>
   </CenteredContainer>

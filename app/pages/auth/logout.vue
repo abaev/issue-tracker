@@ -25,6 +25,13 @@
       logouting.value = false;
     }
   }
+
+  function cancel() {
+    if(window.history.length > 1) {
+      router.back();
+    
+    } else router.push({ name: 'issues' });
+  }
 </script>
 
 <template>
@@ -35,12 +42,20 @@
       </template>
 
       <div class="mb-4">Точно выйти?</div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <UButton label="Отмена"
+          size="xl"
+          block
+          variant="outline"
+          @click="cancel" />
 
-      <UButton label="Выйти"
-        size="xl"
-        block
-        :loading="logouting"
-        @click="logoutUser" />
+        <UButton label="Выйти"
+          size="xl"
+          block
+          :loading="logouting"
+          @click="logoutUser" />
+      </div>
     </UCard>
   </CenteredContainer>
 </template>
