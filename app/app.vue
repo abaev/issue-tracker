@@ -11,6 +11,6 @@
       </UContainer>
     </UMain>
     
-    <IssuesFooter />
+    <Footer />
   </UApp>
 </template>
