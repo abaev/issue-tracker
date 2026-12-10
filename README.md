@@ -1,3 +1,12 @@
+# Issue Tracker
+
+Учебное full-stack - регистрация и авторизация пользователей, создание задач, просмотр общего список задач с фильтрацией и пагинацией.
+
+Nuxt 4, Nuxt UI
+SQLite (NuxtHub), Drizzle ORM
+Валидация - Zod
+Авторизация - JWT - HttpOnly cookies, ротация токенов
+
 # Nuxt Minimal Starter
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.

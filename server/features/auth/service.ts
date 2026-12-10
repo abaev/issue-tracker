@@ -149,7 +149,5 @@ export async function getAuthenticatedUser(event: H3Event): Promise<{ user: User
     setCookie(event, 'access', accessToken, config.auth.cookies.access);
     setCookie(event, 'refresh', refreshToken, config.auth.cookies.refresh);
 
-    console.log('Refresh tokens - OK');
-
     return { accessToken };
   }
