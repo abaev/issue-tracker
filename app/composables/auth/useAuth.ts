@@ -5,7 +5,7 @@ export function useAuth() {
 
   async function getUser(): Promise<void> {
     try {
-      user.value = (await useFetch(
+      user.value = (await useAppFetch(
         '/api/auth/me',
         { 
           transform: transformUserResponse

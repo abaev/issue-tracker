@@ -25,8 +25,7 @@ export async function createJWT(payload: CreateJWTPayload): Promise<AccessTokenR
 
   let result;
 
-  // TODO: Вернуть '15m' после отладки для 'access'
-  const expirationTime = payload.tokenUse === 'access' ? '1d' : '7d';
+  const expirationTime = payload.tokenUse === 'access' ? '15m' : '7d';
 
   const jwt = await new SignJWT({ tokenUse: payload.tokenUse })
     .setProtectedHeader({ alg: 'HS256' })

@@ -1,13 +1,13 @@
 import { create } from '#server/features/issues/service.ts';
 import { createIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
-import { getAuthenticatedUser } from '#server/features/auth/service.ts';
+import { getAuthenticatedUserId } from '#server/features/auth/service.ts';
 
 // Создание задачи
 export default defineEventHandler(async (event) => {
-  const authenticated = await getAuthenticatedUser(event);
+  const userId = await getAuthenticatedUserId(event);
   const body = await readBody(event);
 
-  const parsedCreateIssueInput = createIssueInputSchema.safeParse({ ...body, userId: authenticated.user.id });
+  const parsedCreateIssueInput = createIssueInputSchema.safeParse({ ...body, userId });
   
   if(parsedCreateIssueInput.error) {
     throw createError(
