@@ -2,10 +2,10 @@
 
 Учебное full-stack - регистрация и авторизация пользователей, создание задач, просмотр общего список задач с фильтрацией и пагинацией.
 
-Nuxt 4, Nuxt UI
-SQLite (NuxtHub), Drizzle ORM
-Валидация - Zod
-Авторизация - JWT - HttpOnly cookies, ротация токенов
+- Nuxt 4, Nuxt UI
+- SQLite (NuxtHub), Drizzle ORM
+- Валидация - Zod
+- Авторизация - JWT, HttpOnly cookies, ротация токенов
 
 # Nuxt Minimal Starter
 
