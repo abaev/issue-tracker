@@ -53,7 +53,7 @@
       right: 'hidden',
       center: 'mt-0 w-full'
     }">
-    <div class="flex flex-1 justify-between">
+    <div class="flex flex-1 justify-between items-center">
       <UNavigationMenu :items="items" 
         :collapsed="isMobile"
         :ui="isMobile
@@ -63,7 +63,13 @@
             }
           : undefined" />
       
-      <UColorModeButton />
+      <div class="items-center">
+        <UColorModeButton />
+
+        <UButton icon="i-simple-icons-github"
+          size="md" color="neutral" variant="ghost" class="ml-4"
+          href="https://github.com/abaev/issue-tracker" />
+      </div>  
     </div>
   </UFooter>
 </template>
