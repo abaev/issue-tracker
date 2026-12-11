@@ -16,6 +16,7 @@
   const registering = ref<boolean>(false);
   const showPassword = ref<boolean>(false);
   const { register } = useAuth();
+  const router = useRouter();
 
   async function registerUser(event: FormSubmitEvent<UserAuthInput>) {
     registering.value = true;
@@ -23,7 +24,7 @@
     try {
       await register(event.data);
 
-      toast.add({ title: 'Успешно', description: 'Успешная регистрация', color: 'success' });
+      router.push({ name: 'issues' });
     
     } catch (error) {
       let description = 'Ошибка регистрации';
