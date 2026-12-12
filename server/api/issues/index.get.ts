@@ -15,6 +15,8 @@ export default defineEventHandler(async (event) => {
 
   query.page = Number(query.page);
   query.rows = Number(query.rows);
+
+  if(query.userId) query.userId = Number(query.userId);
   
   const parsedIssueInput = findIssueInputSchema.safeParse(query);
 

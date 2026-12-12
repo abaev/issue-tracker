@@ -1,6 +1,6 @@
 import { find } from '#server/features/users/service.ts';
 import type { H3Event } from 'h3';
-import { UserCredentials } from '#server/features/users/types.ts';
+import type { UserCredentials } from '#server/features/users/types.ts';
 import { updateUserCredentials } from '#server/features/users/service.ts';
 import { timingSafeEqual, createHash } from 'node:crypto';
 
@@ -19,7 +19,7 @@ export async function getAccessPayload(event: H3Event): Promise<AppJWTPayload> {
     );
   }
 
-  const accessPayload = await verifyJWT(access);
+  const accessPayload = await verifyJWT(access, { tokenUse: 'access' });
 
   if(!accessPayload) {
     // Токен не верифицирован
@@ -47,7 +47,7 @@ export async function getAuthenticatedUserId(event: H3Event): Promise<number> {
       // Refresh JWT
       const { accessToken } = (await refreshTokens(event));
 
-      accessPayload = await verifyJWT(accessToken);
+      accessPayload = await verifyJWT(accessToken, { tokenUse: 'access' });
 
       if(!accessPayload) {
         // Практически невозможная ситуция, но пусть будет для строгости
@@ -99,7 +99,7 @@ export async function getAuthenticatedUser(event: H3Event): Promise<{ user: User
       );
     }
 
-    const refreshPayload = await verifyJWT(refresh);
+    const refreshPayload = await verifyJWT(refresh, { tokenUse: 'refresh' });
 
     if(!refreshPayload) {
       // Токен не верифицирован

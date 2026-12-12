@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const refreshPayload = await verifyJWT(refresh);
+  const refreshPayload = await verifyJWT(refresh, { tokenUse: 'refresh' });
 
   if(!refreshPayload) {
     // Токен не верифицирован

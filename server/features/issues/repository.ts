@@ -33,10 +33,12 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
     rows = parsed.data.rows;
   }
 
-  const { id, status, search } = options;
+  const { id, userId, status, search } = options;
   let conditions: SQL[] = [];
 
   if(id !== undefined) conditions.push(eq(issuesSchema.id, id));
+
+  if(userId !== undefined) conditions.push(eq(issuesSchema.userId, userId));
 
   if(status !== undefined) conditions.push(eq(issuesSchema.status, status));
 
