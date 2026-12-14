@@ -33,3 +33,7 @@ export type CreateIssueInput = Pick<Issue, 'title' | 'description' | 'userId'>;
 export type FindIssueInput = Partial<Pick<Issue, 'id' | 'status'>> & { search?: string, userId?: number };
 
 export type FindIssueFilter = Partial<Pick<Issue, 'status'>> & { search?: string };
+
+export type UpdateIssueInputForm = Partial<Pick<Issue, 'title' | 'description' | 'status'>>;
+
+export type UpdateIssueInput = Pick<Issue, 'id'> & UpdateIssueInputForm;

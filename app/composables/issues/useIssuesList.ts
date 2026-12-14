@@ -3,9 +3,16 @@ import { findIssueResponseSchema } from '#shared/schemas/issue.schemas.ts'
 
 export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)>) {
   // Чтобы при каждом вызове useIssuesList() выполнялся useAppFetch(), а не один для всех
-  const key = useId();
+  const instanceKey = useId();
+  const issueId = computed(() => toValue(options.id));
+
+  // Явный key заменяет автоматически генерируемый ключ, в который Nuxt включает URL.
+  // Поэтому изменение URL само по себе уже не меняет ключ запроса, поэтому делаем так,
+  // чтобы при изменении id задачи отправлялся новый запрос
+  const key = computed(() => `${instanceKey}-${issueId.value ?? ''}`);
 
   const query = computed(() => ({
+    userId: toValue(options.userId),
     page: toValue(options.page),
     rows: toValue(options.rows),
     search: toValue(options.search),
@@ -13,7 +20,7 @@ export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueIn
   }));
 
   const { data, status, error, refresh, clear } = await useAppFetch(
-    () => `/api/issues/${toValue(options.id) ?? ''}`,
+    () => `/api/issues/${issueId.value ?? ''}`,
     { 
       key,
       query,
@@ -32,7 +39,7 @@ export async function useIssuesList(options: MaybeRefOrGetterOptions<FindIssueIn
             })
           );
         }
-
+        
         return parsed.data
       }
     }

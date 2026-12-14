@@ -63,6 +63,14 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'UNAUTHORIZED'
     }
+  },
+  FORBIDDEN: {
+    message: 'Запрещено',
+    status: 403,
+    statusText: 'Forbidden',
+    data: {
+      code: 'FORBIDDEN'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 

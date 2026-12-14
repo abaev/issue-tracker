@@ -15,22 +15,11 @@
   const toast = useAppToast();
   const { issues, total, status, error, refresh, clear } = await useIssuesList(props);
   
-  // const id = ref<number | null>(props.id ?? null);
-  // const issueStatus = ref<IssueStatus>(props.status ?? 'open');
-  // const search = ref<string>(props.search ?? '');
-
   const page = ref<number>(props.page ?? 1);
   const rows = computed(() => props.rows ?? config.public.issues.pagination.rows);
   const pages = computed(() => Math.ceil(total.value/rows.value));
 
   const { loading } = useDelayedLoading(() => status.value === 'pending')
-
-  // watchEffect(() => {
-  //   id.value = props.id ?? null;
-  //   issueStatus.value = props.status ?? 'open';
-  //   search.value = props.search ?? '';
-  //   page.value = props.page ?? 1
-  // });
 
   watch(
     () => props.page,

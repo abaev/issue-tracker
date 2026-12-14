@@ -1,6 +1,7 @@
 import * as repository from '#server/features/issues/repository.ts';
 import { find as findUsers } from '#server/features/users/repository.ts';
 import { createIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
+import { Issue } from '~~/shared/types/issue';
 
 // Получение задачи
 export async function find(...options: Parameters<typeof repository.find>): Promise<{ issues: IssueDetails[], total: number }>  {
@@ -43,4 +44,21 @@ export async function create(...options: Parameters<typeof repository.create>): 
   const { issue } = await repository.create(parsedCreateIssueInput.data);
 
   return { issue };
+}
+
+export async function update({ issue, userId }: { issue: UpdateIssueInput, userId: number }): Promise<{ issue: Issue | null }> {
+  const oldIssue = (await repository.find({ id: issue.id, userId })).issues[0];
+
+  if(!oldIssue) {
+    // У пользователя нет такой задачи
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'FORBIDDEN'
+        }
+      })
+    );
+  }
+
+  return await repository.update(issue);
 }

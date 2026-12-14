@@ -5,7 +5,8 @@ export const SERVER_ERROR_CODES = [
   'ISSUE_NOT_FOUND',
   'CREATE_USER_EXIST',
   'USER_NOT_FOUND',
-  'UNAUTHORIZED'
+  'UNAUTHORIZED',
+  'FORBIDDEN'
 ] as const;
 
 export type ServerErrorCode = typeof SERVER_ERROR_CODES[number];

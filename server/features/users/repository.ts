@@ -94,11 +94,13 @@ export async function findUserCredentials(options: { userId: number }): Promise<
   return { userCredentials };
 }
 
-export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string | null }): Promise<UserCredentials> {
-  return (await db.update(userCredentialsTable)
+export async function updateUserCredentials(creds: { id: number, refreshTokenHash: string | null }): Promise< { userCredentials: UserCredentials | null }> {
+  const userCredentials = (await db.update(userCredentialsTable)
     .set({
       refreshTokenHash: creds.refreshTokenHash,
       updatedAt: sql`(unixepoch() * 1000)`
     })
-    .where(eq(userCredentialsTable.id, creds.id)).returning())[0]!;
+    .where(eq(userCredentialsTable.id, creds.id)).returning())[0] ?? null;
+
+  return { userCredentials };
 }

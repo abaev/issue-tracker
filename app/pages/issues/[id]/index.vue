@@ -13,7 +13,7 @@
   watch(
     () => props.id,
     newValue => {
-      const parsed = issueIdSchema.safeParse(Number(props.id));
+      const parsed = issueIdSchema.safeParse(Number(newValue));
 
       if(parsed.error) {
         // Невалидный id задачи в URL
