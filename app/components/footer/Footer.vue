@@ -54,14 +54,22 @@
       center: 'mt-0 w-full'
     }">
     <div class="flex flex-1 justify-between items-center">
-      <UNavigationMenu :items="items" 
-        :collapsed="isMobile"
-        :ui="isMobile
-          ? {
-              link: 'flex-col gap-1',
-              linkLabel: 'block text-[10px]/3 text-center'
-            }
-          : undefined" />
+      <div>
+        <div v-if="user"
+          class="flex items-center pt-2 lg:pt-0">
+          <UIcon name="i-lucide-user" class="size-3 mr-1" />
+          <span class="text-xs">{{ user.name }}</span>  
+        </div>
+
+        <UNavigationMenu :items="items" 
+          :collapsed="isMobile"
+          :ui="isMobile
+            ? {
+                link: 'flex-col gap-1',
+                linkLabel: 'block text-[10px]/3 text-center'
+              }
+            : undefined" />
+      </div>
       
       <div class="items-center">
         <UColorModeButton />

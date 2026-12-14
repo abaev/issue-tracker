@@ -14,8 +14,12 @@
           <!-- Название -->
           <NuxtLink :to="{ name: 'issues-id', params: { id: issue.id } }">{{ issue.title }}</NuxtLink>
 
-          <!-- Автор -->
-          <div class="text-xs font-normal">{{ issue.user.name }}</div> 
+          <!-- Автор и дата -->
+          <div class="text-xs font-normal">
+            {{ issue.user.name }}
+
+            <AppTime :datetime="issue.createdAt" />
+          </div> 
         </div>
         
         <span class="flex items-center">
