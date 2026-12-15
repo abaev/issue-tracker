@@ -2,7 +2,7 @@
  
 <script setup lang="ts">
   import type { FormSubmitEvent } from '@nuxt/ui';
-  import { issueIdSchema, updateIssueInputFormSchema, issueResponseSchema } from '#shared/schemas/issue.schemas.ts';
+  import { updateIssueInputFormSchema, issueResponseSchema } from '#shared/schemas/issue.schemas.ts';
 
   definePageMeta({
     props: true,
@@ -12,7 +12,7 @@
   const router = useRouter();
   const toast = useAppToast();
   const props = defineProps<{ id: string }>();
-  const issueId = ref<number | undefined>();
+  const { issueId } = useIssueIdRouteParam(() => props.id);
   const upadating = ref<boolean>(false);
   const { user } = useAuth();
 
@@ -30,30 +30,6 @@
   });
 
   const oldIssue = ref<Issue | null>(null);
-
-  watch(
-    () => props.id,
-    newValue => {
-      const parsed = issueIdSchema.safeParse(Number(newValue));
-
-      if(parsed.error) {
-        // Невалидный id задачи в URL
-        throw createError(
-          appErrorOptions({
-            cause: parsed.error,
-            data: {
-              code: 'INVALID_ROUTE_PARAM',
-              details: schemaErrors(parsed.error)
-            },
-            message: 'Некорректный id задачи'
-          })
-        );
-      }
-
-      issueId.value = parsed.data;
-    },
-    { immediate: true }
-  );
 
   const hasChanges = computed(() => {
     if(!oldIssue.value) return false;
@@ -152,12 +128,19 @@
         :state="newIssue"
         @submit="updateIssue">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-          <UFormField label="Название" name="title"
-            class="w-full">
-            <UInput v-model="newIssue.title" class="w-full"/>
-          </UFormField>
+          <template v-if="status === 'pending'">
+            <USkeleton v-for="n in 2"
+              class="h-8 w-full bg-accented" />
+
+            <USkeleton class="h-24 w-full bg-accented" />
+          </template>
           
-          <div>
+          <template v-else>
+            <UFormField label="Название" name="title"
+              class="w-full">
+              <UInput v-model="newIssue.title" class="w-full"/>
+            </UFormField>
+            
             <UFormField label="Статус" name="status"
               class="w-full">
               <USelect v-model="newIssue.status"
@@ -166,22 +149,22 @@
                 label-key="text"
                 class="w-full" />
             </UFormField> 
-          </div>
 
-          <UFormField label="Описание" name="description" class="w-full">
-            <UTextarea v-model="newIssue.description" class="w-full"
-              autoresize
-              :maxrows="10"/>
-          </UFormField>
-          
-          <div class="sm:col-start-1">
-            <UButton type="submit"
-              label="Сохранить изменения"
-              size="xl"
-              :disabled="!hasChanges"
-              :color="hasChanges ? 'primary' : 'neutral'"
-              :loading="upadating" />
-          </div>
+            <UFormField label="Описание" name="description" class="w-full">
+              <UTextarea v-model="newIssue.description" class="w-full"
+                autoresize
+                :maxrows="10"/>
+            </UFormField>
+            
+            <div class="sm:col-start-1">
+              <UButton type="submit"
+                label="Сохранить изменения"
+                size="xl"
+                :disabled="!hasChanges"
+                :color="hasChanges ? 'primary' : 'neutral'"
+                :loading="upadating" />
+            </div>
+          </template>
         </div>
       </UForm>
     </UCard>

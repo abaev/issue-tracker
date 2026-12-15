@@ -4,3 +4,4 @@ export { useAppToast } from '~/composables/ui/useAppToast.ts';
 export { useAuth } from '~/composables/auth/useAuth.ts';
 export { useAppFetch } from '~/composables/api/useAppFetch.ts';
 export { useDelayedLoading } from '~/composables/ui/useDelayedLoading.ts';
+export { useIssueIdRouteParam } from '~/composables/issues/useIssueIdRouteParam.ts';

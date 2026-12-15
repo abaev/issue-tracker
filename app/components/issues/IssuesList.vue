@@ -19,7 +19,7 @@
   const rows = computed(() => props.rows ?? config.public.issues.pagination.rows);
   const pages = computed(() => Math.ceil(total.value/rows.value));
 
-  const { loading } = useDelayedLoading(() => status.value === 'pending')
+  const { loading } = useDelayedLoading(() => status.value === 'pending');
 
   watch(
     () => props.page,
