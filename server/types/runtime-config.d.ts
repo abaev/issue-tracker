@@ -14,7 +14,8 @@ declare module 'nuxt/schema' {
       cookies: {
         access: AppCookieOptions
         refresh: AppCookieOptions
-      }
+      },
+      refreshTokenGracePeriod: number
     }
   }
 }

@@ -151,3 +151,55 @@ async function refreshTokens(event: H3Event): Promise<{ accessToken: string }> {
 
   return { accessToken };
 }
+
+// Проверяет токены, создаёт новые, сохраняет в БД
+async function verifyGenerateTokens(refresh: string): Promise<{ accessToken: string, refreshToken: string, refreshTokenHash: string }> {
+  const refreshPayload = await verifyJWT(refresh, { tokenUse: 'refresh' });
+
+  if(!refreshPayload) {
+    // Токен не верифицирован
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'UNAUTHORIZED'
+        }
+      })
+    );
+  }
+
+  const authenticated = await find({ id: [refreshPayload.sub] });
+
+  if(!authenticated || !authenticated.userCredentials.refreshTokenHash) {
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'USER_NOT_FOUND'
+        }
+      })
+    );
+  }
+
+  const refreshTokenHashRequest = createHash('sha256').update(refresh).digest();;
+  const storedHash = Buffer.from(authenticated.userCredentials.refreshTokenHash, 'hex');
+
+  const isValid = refreshTokenHashRequest.length === storedHash.length && timingSafeEqual(refreshTokenHashRequest, storedHash);
+
+  if(!isValid) {
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'UNAUTHORIZED'
+        }
+      })
+    );
+  }
+
+  // Создание токенов
+  const { accessToken } = await createJWT({ userId: authenticated.user.id, tokenUse: 'access' });
+  const { refreshToken, refreshTokenHash } = await createJWT({ userId: authenticated.user.id, tokenUse: 'refresh' });
+
+  // Сохранение хэша refresh-токена
+  await updateUserCredentials({ id: authenticated.userCredentials.id, refreshTokenHash });
+
+  return { accessToken, refreshToken, refreshTokenHash };
+}

@@ -33,7 +33,8 @@ export default defineNuxtConfig({
           path: '/',
           maxAge: 7 * 24 * 60 * 60
         }
-      }
+      },
+      refreshTokenGracePeriod: 30000 /* мс */
     },
     public: {
       pagination: {
