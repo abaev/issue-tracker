@@ -70,6 +70,10 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
       .offset(offset);
   }
 
+  // TODO: Удалить поcле отладки
+  const result = await db.all(sql`PRAGMA foreign_keys`);
+  console.log(result);
+
   return { issues, total };
 }
 
