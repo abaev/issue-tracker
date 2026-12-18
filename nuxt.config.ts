@@ -34,7 +34,7 @@ export default defineNuxtConfig({
           maxAge: 7 * 24 * 60 * 60
         }
       },
-      refreshTokenGracePeriod: 30000 /* мс */
+      refreshTokenGracePeriod: 10000 /* Время, в течение которого можно предъявить предыудщий refresh-токен, мс */
     },
     public: {
       pagination: {

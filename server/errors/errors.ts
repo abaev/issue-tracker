@@ -71,6 +71,22 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'FORBIDDEN'
     }
+  },
+  UNKNOWN: {
+    message: 'Неизвестная ошибка',
+    status: 500,
+    statusText: 'Unknown Error',
+    data: {
+      code: 'UNKNOWN'
+    }
+  },
+  CONFLICT: {
+    message: 'Конфликт',
+    status: 409,
+    statusText: 'Conflict',
+    data: {
+      code: 'CONFLICT'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 

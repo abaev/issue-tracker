@@ -63,3 +63,8 @@ export async function create(createUser: UserAuthInput): Promise<{ user: User, a
 export async function updateUserCredentials(...options: Parameters<typeof repository.updateUserCredentials>): ReturnType<typeof repository.updateUserCredentials> {
   return await repository.updateUserCredentials(...options);
 }
+
+// Обновляет хэш, только если его текущее значение совпадает с ожидаемым
+export async function CASUpdateUserRefreshToken(...options: Parameters<typeof repository.CASUpdateUserRefreshToken>): ReturnType<typeof repository.CASUpdateUserRefreshToken> {
+  return await repository.CASUpdateUserRefreshToken(...options);
+}

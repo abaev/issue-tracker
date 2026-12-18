@@ -104,3 +104,26 @@ export async function updateUserCredentials(creds: { id: number, refreshTokenHas
 
   return { userCredentials };
 }
+
+// Обновляет хэш, только если его текущее значение совпадает с ожидаемым
+export async function CASUpdateUserRefreshToken(options: { id: number, refreshTokenHash: string, oldRefreshTokenHash: string  }): Promise< { userCredentials: UserCredentials  }> {
+  const userCredentials = (await db.update(userCredentialsTable)
+    .set({
+      refreshTokenHash: options.refreshTokenHash,
+      updatedAt: sql`(unixepoch() * 1000)`
+    })
+    .where(and(eq(userCredentialsTable.id, options.id), eq(userCredentialsTable.refreshTokenHash, options.oldRefreshTokenHash)))
+    .returning())[0] ?? null;
+
+  if(!userCredentials) {
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'CONFLICT',
+        }
+      })
+    );
+  }
+
+  return { userCredentials };
+}

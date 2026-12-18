@@ -54,7 +54,7 @@ export function useAuth() {
   function transformUserResponse(data: { user: unknown }): User {
     const parsed = userResponseSchema.safeParse(data.user);
 
-    if (parsed.error) {
+    if(parsed.error) {
       throw createError(
         appErrorOptions({
           cause: parsed.error,
