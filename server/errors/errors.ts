@@ -87,6 +87,14 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'CONFLICT'
     }
+  },
+  ABORTED: {
+    message: 'Прервано',
+    status: 409,
+    statusText: 'AbortError',
+    data: {
+      code: 'ABORTED'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 

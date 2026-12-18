@@ -8,7 +8,8 @@ export const SERVER_ERROR_CODES = [
   'UNAUTHORIZED',
   'FORBIDDEN',
   'UNKNOWN',
-  'CONFLICT'
+  'CONFLICT',
+  'ABORTED'
 ] as const;
 
 export type ServerErrorCode = typeof SERVER_ERROR_CODES[number];

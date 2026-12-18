@@ -3,6 +3,7 @@ import type { H3Event } from 'h3';
 import type { UserCredentials } from '#server/features/users/types.ts';
 import { CASUpdateUserRefreshToken } from '#server/features/users/service.ts';
 import { timingSafeEqual, createHash } from 'node:crypto';
+import { runWithAbortCheck } from '#shared/utils/runWithAbortCheck.ts';
 
 // Проверяет JWT и возвращает payload access токена
 // Обновляет токены при необходимости
@@ -109,7 +110,18 @@ async function refreshTokens(event: H3Event): Promise<{ accessToken: string }> {
       // Обмен токена происходит сейчас, присоединимся к этому обмену
       const result = await previousRefresh.pendingRefresh;
 
-      if(result.error) throw result.error;
+      if(result.error) {
+        if(hasErrorCode(result.error, 'ABORTED')) {
+          throw createError(serverErrorOptions({
+            cause: result.error,
+            data: {
+              code: 'UNAUTHORIZED'
+            }
+          }));
+        }
+
+        throw result.error;
+      }
       
       accessToken = result.accessToken;
       refreshToken = result.refreshToken;
@@ -121,21 +133,35 @@ async function refreshTokens(event: H3Event): Promise<{ accessToken: string }> {
     }
   
   } else {
-    // Проверка и создание токенов, сохранение промиса и временное сохранение
+    // Проверка и создание токенов, сохранение промиса, abortController и временное сохранение
     // его результатов (новых токенов) в хранилище для использвония последющими запросами
-    const pendingRefresh = verifyCreateTokens(refresh);
-    JWTRefreshStorage.set(refresh, { pendingRefresh });
+    const abortController = new AbortController();
+    const pendingRefresh = verifyCreateTokens({ refresh, signal: abortController.signal });
+    JWTRefreshStorage.set(refresh, {
+      pendingRefresh,
+      abortController
+    });
 
     const result = await pendingRefresh;
     
     if(result.error) {
       JWTRefreshStorage.delete(refresh);
 
+      if(hasErrorCode(result.error, 'ABORTED')) {
+        throw createError(serverErrorOptions({
+          cause: result.error,
+          data: {
+            code: 'UNAUTHORIZED'
+          }
+        }));
+      }
+
       throw result.error;
     }
 
     JWTRefreshStorage.set(refresh, {
       pendingRefresh: null,
+      abortController,
       accessToken: result.accessToken,
       refreshToken: result.refreshToken
     })
@@ -150,10 +176,13 @@ async function refreshTokens(event: H3Event): Promise<{ accessToken: string }> {
   return { accessToken };
 }
 
-// Проверяет токены, создаёт новые, сохраняет в БД
-async function verifyCreateTokens(refresh: string): Promise<CreateTokensResult> {
+// Проверяет токены, создаёт новые, сохраняет в БД, может быть прервана, тогда выкинет ошибку ABORTED
+async function verifyCreateTokens({ refresh, signal }: { refresh: string, signal?: AbortSignal }): Promise<CreateTokensResult> {
   try {
-    const refreshPayload = await verifyJWT(refresh, { tokenUse: 'refresh' });
+    const refreshPayload = await runWithAbortCheck(
+      () => verifyJWT(refresh, { tokenUse: 'refresh' }),
+      signal
+    );
 
     if(!refreshPayload) {
       // Токен не верифицирован
@@ -166,7 +195,10 @@ async function verifyCreateTokens(refresh: string): Promise<CreateTokensResult> 
       );
     }
 
-    const authenticated = await find({ id: [refreshPayload.sub] });
+    const authenticated = await runWithAbortCheck(
+      () => find({ id: [refreshPayload.sub] }),
+      signal
+    );
 
     if(!authenticated || !authenticated.userCredentials.refreshTokenHash) {
       throw createError(
@@ -194,15 +226,27 @@ async function verifyCreateTokens(refresh: string): Promise<CreateTokensResult> 
     }
 
     // Создание токенов
-    const { accessToken } = await createJWT({ userId: authenticated.user.id, tokenUse: 'access' });
-    const { refreshToken, refreshTokenHash } = await createJWT({ userId: authenticated.user.id, tokenUse: 'refresh' });
+    const { accessToken } = await runWithAbortCheck(
+      () => createJWT({ userId: authenticated.user.id, tokenUse: 'access' }),
+      signal
+    );
+    
+    const { refreshToken, refreshTokenHash } = await runWithAbortCheck(
+      () => createJWT({ userId: authenticated.user.id, tokenUse: 'refresh' }),
+      signal
+    );
 
     // Сохранение хэша refresh-токена
-    await CASUpdateUserRefreshToken({
-      id: authenticated.userCredentials.id,
-      refreshTokenHash,
-      oldRefreshTokenHash: authenticated.userCredentials.refreshTokenHash
-    });
+    const oldRefreshTokenHash = authenticated.userCredentials.refreshTokenHash;
+
+    await runWithAbortCheck(
+      () => CASUpdateUserRefreshToken({
+          id: authenticated.userCredentials.id,
+          refreshTokenHash,
+          oldRefreshTokenHash
+        }),
+      signal
+    );
 
     return { accessToken, refreshToken };
 
