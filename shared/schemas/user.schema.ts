@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { dateFromJsonSchema }from '#shared/schemas/common.ts';
+import { dateFromJsonSchema }from '#shared/schemas/common.schemas.ts';
 
 export const userIdSchema = z.toZod<number>()(
   z.int('id пользователя должно быть целым числом').positive('id пользователя должно быть положительным числом')

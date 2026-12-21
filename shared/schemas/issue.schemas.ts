@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { dateFromJsonSchema }from '#shared/schemas/common.ts';
+import { dateFromJsonSchema }from '#shared/schemas/common.schemas.ts';
 import { userResponseSchema } from '#shared/schemas/user.schema.ts';
 import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm, FindIssueFilter, UpdateIssueInputForm, UpdateIssueInput } from '#shared/types/issue';
 

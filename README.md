@@ -55,9 +55,13 @@ npx nuxt db generate
 
 # Apply pending migrations
 npx nuxt db migrate
+# Для БД на Turso
+npx nuxt db migrate --dotenv .env.turso 
 
 # Drop all tables and data (database reset)
 npx nuxt db drop-all
+# Для БД на Turso
+npx nuxt db drop-all --dotenv .env.turso 
 ```
 
 ```bash

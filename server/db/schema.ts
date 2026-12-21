@@ -41,3 +41,18 @@ export const userCredentials = sqliteTable(
     updatedAt: integer({ mode: 'timestamp_ms' })
   }
 );
+
+export const comments = sqliteTable(
+  'comments',
+  {
+    id: integer().primaryKey({ autoIncrement: true }),
+    issueId: integer().notNull().references(() => issues.id),
+    text: text().notNull().default(''),
+    userId: integer().notNull().references(() => users.id),
+    createdAt: integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
+    updatedAt: integer({ mode: 'timestamp_ms' })
+  },
+  (table) => [
+    check('comments_text_length_check', sql`length(${table.text}) BETWEEN 1 AND 10000`)
+  ]
+);
