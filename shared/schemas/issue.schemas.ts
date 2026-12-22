@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { dateFromJsonSchema }from '#shared/schemas/common.schemas.ts';
 import { userResponseSchema } from '#shared/schemas/user.schema.ts';
-import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm, FindIssueFilter, UpdateIssueInputForm, UpdateIssueInput } from '#shared/types/issue';
+import type { Issue, IssueDetails, CreateIssueInput, CreateIssueInputForm, FindIssueFilter, UpdateIssueInputForm, UpdateIssueInput, IssueWithComments } from '#shared/types/issue';
 
 export const issueIdSchema = z.toZod<number>()(
   z.int('id задачи должно быть целым числом').positive('id задачи должно быть положительным числом')
@@ -38,6 +38,14 @@ export const issueSchema = z.toZod<Issue>()(z.object({
   updatedAt: z.date({ error: 'Должно быть датой' }).nullable()
 }));
 
+export const issueWithCommentsSchema = z.toZod<IssueWithComments>()(
+  issueSchema.extend({
+    comments: z.object({
+      total: z.int('Должно быть целым числом').min(0)
+    })
+  })
+);
+
 export const findIssueInputSchema = z.toZod<FindIssueInput>()(z.object({
   id: z.int('Должно быть целым числом').positive('Должно быть положительным числом').optional(),
   status: issueStatusSchema.optional(),
@@ -55,7 +63,12 @@ export const issueResponseSchema = z.toZod<Issue>()(issueSchema.extend({
   updatedAt: dateFromJsonSchema.nullable()
 }));
 
-export const issueDetailsResponseSchema = z.toZod<IssueDetails>()(issueResponseSchema.extend({
+export const issueWithCommentsResponseSchema = z.toZod<IssueWithComments>()(issueWithCommentsSchema.extend({
+  createdAt: dateFromJsonSchema,
+  updatedAt: dateFromJsonSchema.nullable()
+}));
+
+export const issueDetailsResponseSchema = z.toZod<IssueDetails>()(issueWithCommentsResponseSchema.extend({
   user: userResponseSchema
 }));
 

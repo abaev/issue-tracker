@@ -50,7 +50,7 @@ export default defineNuxtConfig({
       }
     }
   },
-  modules: ['@nuxthub/core', '@nuxt/ui', '@vueuse/nuxt/module'],
+  modules: ['@nuxthub/core', '@nuxt/ui', '@vueuse/nuxt/module', '@nuxtjs/i18n'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   hub: {
@@ -91,5 +91,16 @@ export default defineNuxtConfig({
         'issue-status-in-progress'
       ]
     }
-  }
+  },
+  i18n: {
+    defaultLocale: 'ru',
+    strategy: 'no_prefix',
+    locales: [
+      {
+        code: 'ru',
+        language: 'ru-RU',
+        file: 'ru.json',
+      },
+    ],
+  },
 })

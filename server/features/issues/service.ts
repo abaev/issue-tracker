@@ -1,6 +1,5 @@
 import * as repository from '#server/features/issues/repository.ts';
 import { find as findUsers } from '#server/features/users/repository.ts';
-import { find as findComments } from '#server/features/issues/comments/service.ts';
 import { createIssueInputSchema } from '#shared/schemas/issue.schemas.ts';
 import { Issue } from '~~/shared/types/issue';
 
@@ -15,14 +14,9 @@ export async function find(...options: Parameters<typeof repository.find>): Prom
     const { users } = await findUsers({ id: uniqueUserId});
     const usersById = new Map(users.map(user => [user.id, user]));
     
-    // Получение количества комментариев к задачам
-    // const { comments } = await findComments({ issueId: issues.map(issue => issue.id), page: 1, rows: 1 });
-
     issueDetails = issues.map(issue => {
       return {
         ...issue,
-        // TODO: Остановился здесь
-        // comments: comments.filter(comment => comment.issueId === issue.id),
         user: usersById.get(issue.userId)!
       } satisfies IssueDetails;
     });

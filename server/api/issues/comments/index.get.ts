@@ -4,7 +4,7 @@ import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
 
 // Получение комментариев
 // Обязательные query-параметры:
-// id или issueId 
+// issueId 
 // page
 // rows
 export default defineEventHandler(async (event) => {
@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
   query.rows = Number(query.rows);
 
   if(query.issueId) query.issueId = Number(query.issueId);
-  if(query.id) query.id = Number(query.id);
   
   const parsedFindCommentInput = findCommentInputSchema.safeParse(query);
 
@@ -45,11 +44,10 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const findParams: { id?: number, issueId?: number[] } = { id: parsedFindCommentInput.data.id };
-
-  if(parsedFindCommentInput.data.issueId) findParams.issueId = [parsedFindCommentInput.data.issueId]
-  
-  const findResult = await find({ ...findParams, ...parsedPagination.data });
+  const findResult = await find({
+    issueId: [parsedFindCommentInput.data.issueId!],
+    ...parsedPagination.data
+  });
 
   return findResult;
 });

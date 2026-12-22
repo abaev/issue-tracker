@@ -9,7 +9,6 @@
     middleware: ['protected']
   });
   
-  const router = useRouter();
   const toast = useAppToast();
   const props = defineProps<{ id: string }>();
   const { issueId } = useIssueIdRouteParam(() => props.id);
@@ -106,7 +105,6 @@
       oldIssue.value = parsed.data;
 
       toast.add({ title: 'Успешно', description: 'Задача изменена', color: 'success' });
-      // router.push({ name: 'issues-id', params: { id: issueId.value } });
     
     } catch (error) {
       toast.add({ title: 'Ошибка', description: 'Ошибка изменения задачи', color: 'error' });

@@ -22,7 +22,13 @@ export interface Issue {
   updatedAt: Date | null
 };
 
-export interface IssueDetails extends Issue {
+export interface IssueWithComments extends Issue {
+  comments: {
+    total: number
+  }
+}
+
+export interface IssueDetails extends IssueWithComments {
   user: User
 }
 
