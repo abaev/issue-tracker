@@ -81,6 +81,7 @@
       :status="status"
       :page="page"
       :rows="rows"
+      :md-cols="2"
       @update:page="updatePage" />
   </div>
 </template>

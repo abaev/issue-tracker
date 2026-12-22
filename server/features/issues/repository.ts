@@ -1,10 +1,10 @@
-import { issues as issuesTable } from '#server/db/schema.ts';
+import { issues as issuesTable, comments as commentsTable } from '#server/db/schema.ts';
 import { createPaginationSchema } from '#shared/schemas/pagination.schemas.ts';
 import { eq, like, and, desc, sql, type SQL  } from 'drizzle-orm';
 
 // Получение задач.
 // Если не передан id - page и rows - обязательны
-export async function find(options: FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ issues: Issue[], total: number }> {
+export async function find(options: FindIssueInput & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ issues: IssueWithComments[], total: number }> {
   const config = useRuntimeConfig();
 
   let page = 1;
@@ -52,7 +52,7 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
   let offset = (page - 1) * rows;
 
   const total = await db.$count(issuesTable, and(...conditions));
-  let issues: Issue[] = [];
+  let issues: IssueWithComments[] = [];
 
   if(total > 0)  {
     issues = await db.select({
@@ -62,7 +62,10 @@ export async function find(options: FindIssueInput & (ForbiddenProperties<Pagina
       status: issuesTable.status,
       userId: issuesTable.userId,
       createdAt: issuesTable.createdAt,
-      updatedAt: issuesTable.updatedAt
+      updatedAt: issuesTable.updatedAt,
+      comments: {
+        total: db.$count(commentsTable, eq(commentsTable.issueId, issuesTable.id))
+      },
     }).from(issuesTable)
       .where(and(...conditions))
       .orderBy(desc(issuesTable.createdAt))

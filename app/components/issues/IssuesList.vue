@@ -4,7 +4,8 @@
   const props = defineProps<{
     id?: number,
     status?: IssueStatus,
-    search?: string
+    search?: string,
+    mdCols?: number /* Ширина карточки задачи - 1 или 2 колонки, 1 колонка умолчанию */
   } & Pagination>();
 
   const emit = defineEmits<{
@@ -17,7 +18,14 @@
   
   const page = ref<number>(props.page ?? 1);
   const rows = computed(() => props.rows ?? config.public.issues.pagination.rows);
-  const pages = computed(() => Math.ceil(total.value/rows.value));
+  const pages = computed(() => Math.ceil(total.value / rows.value));
+  const gridClassesMd = computed(() => {
+    let c = 'md:grid-cols-1';
+
+    if(props.mdCols === 2) c = 'md:grid-cols-2'
+    
+    return c;
+  });
 
   const { loading } = useDelayedLoading(() => status.value === 'pending');
 
@@ -49,7 +57,8 @@
 <template>
   <div>
     <div v-if="issues.length > 0 || status === 'pending'"
-      class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      class="grid grid-cols-1 gap-4"
+      :class="gridClassesMd">
       <template v-if="issues.length > 0 && !loading">
         <IssueCard v-for="issue in issues"
           :key="issue.id"

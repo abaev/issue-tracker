@@ -95,6 +95,14 @@ export const SERVER_ERROR_OPTIONS = {
     data: {
       code: 'ABORTED'
     }
+  },
+  NOT_FOUND: {
+    message: 'Не найдено',
+    status: 404,
+    statusText: 'Not Found',
+    data: {
+      code: 'NOT_FOUND'
+    }
   }
 } satisfies Record<ServerErrorCode, ServerErrorOptions>;
 
