@@ -13,7 +13,7 @@
     </div> 
 
     <div class="text-base text-black">
-      <pre>{{ comment.text }}</pre>
+      {{ comment.text }}
     </div>  
   </div>  
 </template>
