@@ -4,7 +4,7 @@ import { eq, and, inArray, type SQL  } from 'drizzle-orm';
 
 // Получение комментариев.
 // Если не передан id - page и rows - обязательны
-export async function find(options: { id?: number, issueId?: number[] } & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ comments: Comment[], total: number }> {
+export async function find(options: { id?: number, issueId?: number[], userId?: number } & (ForbiddenProperties<Pagination> | Pagination)): Promise<{ comments: Comment[], total: number }> {
   const config = useRuntimeConfig();
 
   let page = 1;
@@ -33,7 +33,7 @@ export async function find(options: { id?: number, issueId?: number[] } & (Forbi
     rows = parsed.data.rows;
   }
 
-  const { id, issueId } = options;
+  const { id, issueId, userId } = options;
   let conditions: SQL[] = [];
 
   if(Array.isArray(issueId) && issueId.length > 0) {
@@ -58,6 +58,8 @@ export async function find(options: { id?: number, issueId?: number[] } & (Forbi
   }
 
   if(id !== undefined) conditions.push(eq(commentsTable.id, id));
+
+  if(userId !== undefined) conditions.push(eq(commentsTable.userId, userId));
 
   const limit = id !== undefined ? 1 : rows;
   let offset = (page - 1) * rows;
@@ -85,6 +87,25 @@ export async function find(options: { id?: number, issueId?: number[] } & (Forbi
 
 export async function create(options: CreateCommentInput): Promise<{ comment: Comment }> {
   const comment = (await db.insert(commentsTable).values(options).returning())[0]!;
+
+  return { comment };
+}
+
+// Удаление комментария - пользователь может удалить только свой комментарий
+export async function remove(options: DeleteCommentInput): Promise<{ comment: Comment }> {
+  const comment = (await db.delete(commentsTable)
+    .where(and(eq(commentsTable.id, options.id), eq(commentsTable.userId, options.userId)))
+    .returning())[0] ?? null;
+
+  if(!comment) {
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'CONFLICT',
+        }
+      })
+    );
+  }
 
   return { comment };
 }

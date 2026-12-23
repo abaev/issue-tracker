@@ -21,11 +21,7 @@
     (newValue) => page.value = newValue ?? 1,
     { immediate: true }
   );
-
-  function updatePage(p: number) {
-    emit('update:page', { page: p, rows: rows.value });
-  }
-
+  
   onMounted(() => {
     watch(
       error,
@@ -39,6 +35,10 @@
       { immediate: true }
     );
   });
+
+  function updatePage(p: number) {
+    emit('update:page', { page: p, rows: rows.value });
+  }
 </script>
 
 <template>
@@ -61,7 +61,8 @@
           <template v-if="comments.length > 0 && !loading">
             <CommentCard v-for="comment in comments"
               :key="comment.id"
-              :comment="comment" />
+              :comment="comment"
+              @delete:comment="refresh()" />
           </template>
 
           <template v-if="loading">
