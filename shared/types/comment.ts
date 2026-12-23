@@ -16,3 +16,5 @@ export type CreateCommentInputForm = Pick<Comment, 'text'>;
 export type CreateCommentInput = Pick<Comment, 'text' | 'issueId' | 'userId'>;
 
 export type FindCommentInput = Partial<Pick<Comment, 'id' | 'issueId'>>;
+
+export type DeleteCommentInput = Pick<Comment, 'id' | 'userId'>;

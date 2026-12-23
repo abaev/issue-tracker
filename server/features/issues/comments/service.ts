@@ -45,3 +45,31 @@ export async function create(...options: Parameters<typeof repository.create>): 
 
   return { comment };
 }
+
+// Удаление комментария - пользователь может удалить только свой комментарий
+export async function remove(options: DeleteCommentInput): Promise<{ comment: Comment }> {
+  const { comments } = await repository.find({ id: options.id });
+
+  if(comments.length === 0) {
+    // Нет комментария с таким id
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'NOT_FOUND',
+        }
+      })
+    );
+
+  } else if(comments[0]?.userId !== options.userId) {
+    // Комментарий принадлежит другому пользователю
+    throw createError(
+      serverErrorOptions({
+        data: {
+          code: 'FORBIDDEN',
+        }
+      })
+    );
+  }
+
+  return repository.remove(options);
+}
