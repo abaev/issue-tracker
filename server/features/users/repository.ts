@@ -106,7 +106,7 @@ export async function updateUserCredentials(creds: { id: number, refreshTokenHas
 }
 
 // Обновляет хэш, только если его текущее значение совпадает с ожидаемым
-export async function CASUpdateUserRefreshToken(options: { id: number, refreshTokenHash: string, oldRefreshTokenHash: string  }): Promise< { userCredentials: UserCredentials  }> {
+export async function updateUserRefreshToken(options: { id: number, refreshTokenHash: string, oldRefreshTokenHash: string  }): Promise< { userCredentials: UserCredentials  }> {
   const userCredentials = (await db.update(userCredentialsTable)
     .set({
       refreshTokenHash: options.refreshTokenHash,
