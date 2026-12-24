@@ -1,7 +1,7 @@
 import { find } from '#server/features/users/service.ts';
 import type { H3Event } from 'h3';
 import type { UserCredentials } from '#server/features/users/types.ts';
-import { CASUpdateUserRefreshToken } from '#server/features/users/service.ts';
+import { updateUserRefreshToken } from '#server/features/users/service.ts';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { runWithAbortCheck } from '#shared/utils/runWithAbortCheck.ts';
 
@@ -240,7 +240,7 @@ async function verifyCreateTokens({ refresh, signal }: { refresh: string, signal
     const oldRefreshTokenHash = authenticated.userCredentials.refreshTokenHash;
 
     await runWithAbortCheck(
-      () => CASUpdateUserRefreshToken({
+      () => updateUserRefreshToken({
           id: authenticated.userCredentials.id,
           refreshTokenHash,
           oldRefreshTokenHash

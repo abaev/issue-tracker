@@ -65,6 +65,6 @@ export async function updateUserCredentials(...options: Parameters<typeof reposi
 }
 
 // Обновляет хэш, только если его текущее значение совпадает с ожидаемым
-export async function CASUpdateUserRefreshToken(...options: Parameters<typeof repository.CASUpdateUserRefreshToken>): ReturnType<typeof repository.CASUpdateUserRefreshToken> {
-  return await repository.CASUpdateUserRefreshToken(...options);
+export async function updateUserRefreshToken(...options: Parameters<typeof repository.updateUserRefreshToken>): ReturnType<typeof repository.updateUserRefreshToken> {
+  return await repository.updateUserRefreshToken(...options);
 }
