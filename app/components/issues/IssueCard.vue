@@ -9,8 +9,9 @@
 
 <template>
   <UCard :ui="{
-      root: 'divide-y-0',
-      description: issue.description ? 'mt-2' : null
+      root: 'divide-y-0 flex flex-col h-full',
+      description: issue.description ? 'mt-2' : null,
+      footer: 'mt-auto'
     }">
     <template #title>
       <div class="flex items-center justify-between">
